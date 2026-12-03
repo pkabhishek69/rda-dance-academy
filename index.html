@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>RDA Dance Academy</title>
+<meta name="description" content="RDA Dance Academy, Kuwait — Bollywood, hip-hop, Zumba, karate, all-subject tuition and costume rentals in Salmiya and Abbasiya.">
+<meta name="theme-color" content="#5c1428">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE  graceful, assured, editorial — a dance company's season programme
+   IDEA   arched temple-window frames and a flowing dupatta ribbon that moves through the page
+   PICTURE hero collage of four arches of varied height, crossed by a drawn ribbon
+   COLOUR porcelain ground, deep wine bands, blush support, marigold as the one sharp accent
+   TYPE   Cormorant Garamond for display, Manrope for text
+   LAYOUT wide 1240px editorial grid, full-bleed wine bands, everything stacks under 760px */
+:root{--paper:#fbf8f4;--paper2:#f5ede7;--blush:#efd8cf;--wine:#5c1428;--wine2:#3a0b18;--ink:#22161a;--mut:#6c5c60;--gold:#d99a2b;--gold2:#f0c46a;--line:#e7dad2;--wa:#1f9d55;color-scheme:light}
+*,*::before,*::after{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.7 Manrope,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}img{max-width:100%;display:block}
+h1,h2,h3,h4{margin:0;font-weight:500;text-wrap:balance}
+.serif,h1,h2{font-family:'Cormorant Garamond',Georgia,serif}
+.w{max-width:1240px;margin:0 auto;padding:0 max(5vw,20px)}
+section{padding:clamp(72px,10vw,128px) 0;position:relative}
+.kick{display:flex;align-items:center;gap:12px;font-size:.82rem;font-weight:600;color:var(--wine);letter-spacing:.02em}
+.kick svg{width:26px;height:16px;color:var(--gold)}
+h2{font-size:clamp(2.4rem,5vw,3.6rem);line-height:1.02;margin:14px 0 16px;letter-spacing:-.01em}
+h2 em{font-style:italic;color:var(--wine)}
+.lead{color:var(--mut);max-width:560px;font-size:1.05rem;margin:0}
+.head{display:grid;grid-template-columns:1.1fr .9fr;gap:24px 60px;align-items:end;margin-bottom:56px}
+.head .lead{justify-self:end}
+@media(max-width:820px){.head{grid-template-columns:minmax(0,1fr)}.head .lead{justify-self:start}}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;border:0;cursor:pointer;font:600 .92rem Manrope,sans-serif;padding:0 28px;border-radius:999px;transition:transform .3s,background .3s,color .3s,box-shadow .3s;white-space:nowrap}
+.btn svg{width:18px;height:18px;flex:none}
+.solid{background:var(--wine);color:#fff}.solid:hover{background:var(--wine2);transform:translateY(-2px);box-shadow:0 14px 30px -14px #5c1428}
+.ghost{border:1px solid var(--wine);color:var(--wine);background:transparent}.ghost:hover{background:var(--wine);color:#fff}
+.goldb{background:var(--gold);color:#2a1606}.goldb:hover{background:var(--gold2);transform:translateY(-2px)}
+.wa{background:var(--wa);color:#fff}.wa:hover{background:#178547;transform:translateY(-2px)}
+.btn.sm{min-height:44px;padding:0 20px;font-size:.86rem}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+
+/* nav */
+nav{position:fixed;inset:0 0 auto;z-index:50;padding-top:env(safe-area-inset-top);transition:background .35s,box-shadow .35s}
+nav.s{background:#fbf8f4e8;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 1px 0 var(--line)}
+nav .w{display:flex;align-items:center;justify-content:space-between;height:76px;gap:20px}
+.logo{display:flex;align-items:center;gap:12px;color:var(--wine)}
+.logo svg{width:38px;height:24px;color:var(--gold)}
+.logo b{font:600 1.9rem/1 'Cormorant Garamond',serif;letter-spacing:.02em}
+.logo span{font-size:.7rem;font-weight:600;line-height:1.25;color:var(--ink);border-left:1px solid var(--line);padding-left:12px}
+.links{display:flex;gap:28px;font-size:.9rem;font-weight:500}
+.links a{position:relative;padding:6px 0;color:#4a3a3e;transition:color .25s}
+.links a::after{content:"";position:absolute;left:50%;bottom:-2px;width:5px;height:5px;border-radius:50%;background:var(--gold);transform:translateX(-50%) scale(0);transition:transform .25s}
+.links a:hover,.links a.on{color:var(--wine)}.links a.on::after{transform:translateX(-50%) scale(1)}
+.burger{display:none;width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--wine);cursor:pointer}
+.burger i{display:block;width:18px;height:1.5px;background:currentColor;margin:4px auto;transition:.3s}
+.burger[aria-expanded=true] i:nth-child(1){transform:translateY(5.5px) rotate(45deg)}.burger[aria-expanded=true] i:nth-child(2){opacity:0}.burger[aria-expanded=true] i:nth-child(3){transform:translateY(-5.5px) rotate(-45deg)}
+@media(max-width:1060px){.burger{display:block}nav .jn{display:none}
+.links{position:fixed;top:calc(76px + env(safe-area-inset-top));left:0;right:0;flex-direction:column;gap:0;background:var(--paper);padding:8px max(5vw,20px) 28px;box-shadow:0 20px 40px -20px #3a0b1840;transform:translateY(-10px);opacity:0;pointer-events:none;transition:.3s}
+.links.open{transform:none;opacity:1;pointer-events:auto}
+.links a{padding:15px 0;border-bottom:1px solid var(--line);font:500 1.5rem 'Cormorant Garamond',serif;color:var(--ink)}.links a::after{display:none}}
+
+/* hero */
+.hero{padding:calc(130px + env(safe-area-inset-top)) 0 0;position:relative;overflow:hidden;background:radial-gradient(ellipse 60% 50% at 85% 10%,#efd8cf88,transparent 70%),var(--paper)}
+.htop{display:grid;grid-template-columns:1.25fr .75fr;gap:28px 60px;align-items:end}
+@media(max-width:900px){.htop{grid-template-columns:minmax(0,1fr)}}
+.hero h1{font-size:clamp(3.4rem,10vw,8.6rem);line-height:.88;letter-spacing:-.025em;color:var(--wine);margin-top:22px}
+.hero h1 em{display:block;font-style:italic;font-weight:400;color:var(--ink);padding-left:.55em}
+.tag{font:italic 500 clamp(1.35rem,2.4vw,1.75rem)/1.3 'Cormorant Garamond',serif;color:var(--ink);margin:0 0 14px}
+.htop p{color:var(--mut);margin:0}
+.row{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.arches{position:relative;margin-top:clamp(48px,6vw,76px);display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(12px,2vw,26px);align-items:end;height:clamp(300px,40vw,500px)}
+.arch{position:relative;height:100%;border-radius:999px 999px 6px 6px;overflow:hidden;isolation:isolate}
+.arch:nth-child(1){height:78%}.arch:nth-child(2){height:100%}.arch:nth-child(3){height:66%}.arch:nth-child(4){height:88%}
+.arch img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.arch figcaption,.arch .cap{position:absolute;left:0;right:0;bottom:0;padding:48px 18px 16px;background:linear-gradient(transparent,#1c060ccc);color:#fff;font:italic 500 1.25rem/1.1 'Cormorant Garamond',serif}
+.arch .cap small{display:block;font:600 .7rem Manrope,sans-serif;font-style:normal;opacity:.8;margin-top:4px}
+@media(max-width:700px){.arches{grid-template-columns:repeat(2,1fr);height:380px}.arch:nth-child(3),.arch:nth-child(4){display:none}.arch:nth-child(1){height:84%}}
+.ribbon{position:absolute;left:-6%;right:-6%;top:-12%;height:110%;width:112%;pointer-events:none;z-index:2;overflow:visible}
+.ribbon path{fill:none;stroke-linecap:round;stroke-dasharray:3000;stroke-dashoffset:3000;animation:draw 3.2s .3s cubic-bezier(.6,.1,.2,1) forwards}
+.ribbon path+path{animation-delay:.7s}
+@keyframes draw{to{stroke-dashoffset:0}}
+/* placeholder fills */
+.fill{position:absolute;inset:0;z-index:-1}
+.f0{background:radial-gradient(circle at 30% 20%,#ffffff40,transparent 50%),linear-gradient(170deg,#8a2a43,#3a0b18)}
+.f1{background:radial-gradient(circle at 70% 15%,#ffffff55,transparent 50%),linear-gradient(170deg,#e9b9a8,#a4485a)}
+.f2{background:radial-gradient(circle at 40% 20%,#fff6,transparent 50%),linear-gradient(170deg,#f0c46a,#b9601f)}
+.f3{background:radial-gradient(circle at 60% 20%,#ffffff33,transparent 50%),linear-gradient(170deg,#4b2a3a,#1d0d14)}
+.f4{background:radial-gradient(circle at 50% 20%,#fff7,transparent 55%),linear-gradient(170deg,#f3e2dc,#c9907f)}
+.fill svg{position:absolute;left:50%;top:44%;width:46%;max-width:150px;translate:-50% -50%;color:#fff;opacity:.55}
+.motif{position:absolute;inset:0;opacity:.12;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='44' viewBox='0 0 100 60' fill='none' stroke='white' stroke-width='3'%3E%3Cpath d='M50 6c11 14 11 34 0 48C39 40 39 20 50 6zM50 54C41 36 27 26 12 23c4 17 19 29 38 31zM50 54c9-18 23-28 38-31-4 17-19 29-38 31z'/%3E%3C/svg%3E");background-size:60px 44px}
+
+/* ticker */
+.ticker{background:var(--wine);color:#f8e9e2;overflow:hidden;padding:22px 0;margin-top:-1px}
+.ticker div{display:flex;width:max-content;animation:tick 42s linear infinite}
+.ticker span{display:flex;align-items:center;gap:36px;padding-right:36px;font:italic 500 clamp(1.4rem,2.6vw,2rem)/1 'Cormorant Garamond',serif;white-space:nowrap}
+.ticker svg{width:30px;height:18px;color:var(--gold)}
+@keyframes tick{to{transform:translateX(-50%)}}
+
+/* about */
+.about{display:grid;grid-template-columns:.85fr 1.15fr;gap:clamp(40px,7vw,100px);align-items:center}
+@media(max-width:860px){.about{grid-template-columns:minmax(0,1fr)}}
+.aframe{position:relative;aspect-ratio:3/4;max-width:460px}
+.aframe .arch{height:100%;box-shadow:0 40px 80px -40px #3a0b1888}
+.aframe .seal{position:absolute;right:-24px;bottom:12%;width:132px;height:132px;border-radius:50%;background:var(--gold);color:#2a1606;display:grid;place-items:center;text-align:center;font:italic 500 1.05rem/1.1 'Cormorant Garamond',serif;box-shadow:0 20px 40px -20px #8a5a10;rotate:-8deg}
+.aframe .seal b{display:block;font:600 2.1rem/1 'Cormorant Garamond',serif;font-style:normal}
+@media(max-width:520px){.aframe .seal{right:-6px;width:110px;height:110px}}
+.ticks{list-style:none;padding:0;margin:32px 0 0;display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line)}
+.ticks li{display:flex;gap:12px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line);font-weight:500;font-size:.95rem}
+.ticks li:nth-child(odd){padding-right:16px}
+.ticks svg{width:18px;height:18px;color:var(--gold);flex:none}
+@media(max-width:440px){.ticks{grid-template-columns:minmax(0,1fr)}}
+.facts{display:flex;gap:40px;margin-top:34px;flex-wrap:wrap}
+.facts div{font-size:.82rem;color:var(--mut)}.facts b{display:block;font:500 2.6rem/1 'Cormorant Garamond',serif;color:var(--wine)}
+
+/* programs list */
+.plist{border-top:1px solid var(--ink)}
+.prog{display:grid;grid-template-columns:96px 1.1fr 1.3fr 56px;gap:28px;align-items:center;width:100%;padding:26px 0;border:0;border-bottom:1px solid var(--line);background:none;text-align:left;font:inherit;color:inherit;cursor:pointer;position:relative;transition:padding .35s}
+.prog::before{content:"";position:absolute;inset:0 -24px;background:var(--paper2);border-radius:20px;opacity:0;transform:scaleY(.8);transition:.35s;z-index:-1}
+.prog:hover::before{opacity:1;transform:none}
+.prog .th{height:120px;border-radius:999px 999px 6px 6px;overflow:hidden;position:relative;isolation:isolate}
+.prog .th img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.prog .th svg{width:56%}
+.prog h3{font:500 clamp(1.8rem,3vw,2.5rem)/1.05 'Cormorant Garamond',serif;transition:color .3s}
+.prog:hover h3{color:var(--wine)}
+.prog .tg{display:block;font-size:.78rem;font-weight:600;color:var(--gold);margin-top:6px}
+.prog p{margin:0;color:var(--mut);font-size:.95rem}
+.prog .go{width:56px;height:56px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;transition:.35s;color:var(--wine)}
+.prog .go svg{width:20px;height:20px;transition:.35s}
+.prog:hover .go{background:var(--wine);border-color:var(--wine);color:#fff}.prog:hover .go svg{transform:rotate(-45deg)}
+@media(max-width:820px){.prog{grid-template-columns:76px minmax(0,1fr) 48px;gap:18px}.prog p{grid-column:2/4;grid-row:2}.prog .th{height:96px;grid-row:1/3}.prog .go{width:48px;height:48px}.prog::before{inset:0 -12px}}
+
+/* why band */
+.band{background:var(--wine);color:#f8ece6;overflow:hidden}
+.band .kick{color:var(--gold2)}.band h2 em{color:var(--gold2)}.band .lead{color:#e2c7c0}
+.why{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid #ffffff2a}
+@media(max-width:900px){.why{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.why{grid-template-columns:minmax(0,1fr)}}
+.why div{padding:36px 30px 36px 0;border-bottom:1px solid #ffffff2a}
+.why svg{width:36px;height:36px;color:var(--gold2);margin-bottom:22px}
+.why h3{font:500 1.7rem/1.1 'Cormorant Garamond',serif;margin-bottom:10px}
+.why p{margin:0;color:#e2c7c0;font-size:.95rem;max-width:320px}
+.band .deco{position:absolute;right:-120px;top:-80px;width:520px;opacity:.09;color:#fff;pointer-events:none}
+
+/* instructors */
+.team{display:grid;gap:26px;grid-template-columns:repeat(5,minmax(0,1fr))}
+@media(max-width:1000px){.team{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:620px){.team{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}}
+.tm .arch{aspect-ratio:3/4;height:auto;margin-bottom:16px;transition:transform .45s}
+.tm:hover .arch{transform:translateY(-6px)}
+.tm .arch .ini{position:absolute;inset:0;display:grid;place-items:center;font:italic 500 3.6rem 'Cormorant Garamond',serif;color:#fff;opacity:.85}
+.tm h3{font:500 1.35rem/1.15 'Cormorant Garamond',serif}
+.tm .sp{display:block;color:var(--wine);font-size:.8rem;font-weight:600;margin:4px 0 6px}
+.tm p{margin:0;color:var(--mut);font-size:.86rem}
+.note{color:#8f7f83;font-size:.8rem;margin-top:26px}
+
+/* studio */
+.studio{background:var(--blush)}
+.studio .kick{color:var(--wine2)}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:36px}
+.chip{min-height:44px;background:transparent;border:1px solid #5c142855;color:var(--wine2);padding:0 22px;border-radius:99px;cursor:pointer;font:600 .86rem Manrope,sans-serif;transition:.25s}
+.chip:hover{border-color:var(--wine)}.chip.on{background:var(--wine);color:#fff;border-color:var(--wine)}
+.cgrid{display:grid;gap:22px;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr))}
+.cost{background:var(--paper);border-radius:22px;padding:14px 14px 22px;transition:transform .4s,box-shadow .4s}
+.cost:hover{transform:translateY(-6px);box-shadow:0 30px 50px -30px #5c142866}
+.cost .arch{height:auto;aspect-ratio:4/4.4;border-radius:999px 999px 12px 12px}
+.cost .tx{padding:18px 8px 0}
+.cost em{font-style:normal;font-size:.74rem;font-weight:600;color:var(--gold)}
+.cost h3{font:500 1.6rem/1.1 'Cormorant Garamond',serif;margin:4px 0 12px}
+.meta{display:grid;gap:2px;margin:0 0 18px;font-size:.86rem;color:var(--mut)}
+.meta span{display:flex;justify-content:space-between;border-bottom:1px dashed var(--line);padding:6px 0}.meta b{color:var(--ink);font-weight:600}
+.boutique{display:grid;grid-template-columns:1fr auto;gap:20px 40px;align-items:center;margin-top:48px;padding:clamp(26px,4vw,40px);border-radius:24px;background:var(--wine);color:#fff}
+.boutique p{margin:0;font:italic 500 clamp(1.5rem,2.6vw,2rem)/1.2 'Cormorant Garamond',serif}
+@media(max-width:700px){.boutique{grid-template-columns:minmax(0,1fr)}}
+
+/* gallery */
+.mas{columns:3 260px;column-gap:18px}
+.tile{break-inside:avoid;margin:0 0 18px;border-radius:24px;overflow:hidden;position:relative;cursor:zoom-in;display:block;width:100%;border:0;padding:0;background:none;text-align:left;isolation:isolate}
+.tile .fill{transition:transform .6s}.tile:hover .fill,.tile:hover img{transform:scale(1.05)}
+.tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.tile .cap{position:absolute;left:0;right:0;bottom:0;padding:50px 20px 16px;background:linear-gradient(transparent,#1c060cbb);color:#fff;font:italic 500 1.25rem 'Cormorant Garamond',serif}
+.tile .cap small{display:block;font:600 .7rem Manrope,sans-serif;font-style:normal;opacity:.8}
+
+/* achievements, quotes */
+.ach{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px}
+@media(max-width:820px){.ach{grid-template-columns:minmax(0,1fr);gap:0}}
+.ach div{border-top:2px solid var(--wine);padding:28px 0}
+.ach svg{width:34px;height:34px;color:var(--gold)}
+.ach h3{font:500 1.9rem/1.1 'Cormorant Garamond',serif;margin:16px 0 10px}
+.ach p{margin:0;color:var(--mut)}
+.quotes{margin-top:clamp(64px,8vw,100px);background:var(--paper2);border-radius:32px;padding:clamp(40px,6vw,72px) clamp(20px,5vw,72px);text-align:center;position:relative;overflow:hidden}
+.quotes>svg{width:70px;height:42px;color:var(--gold);margin:0 auto 10px;display:block}
+.qtrack{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.qtrack::-webkit-scrollbar{display:none}
+.q{flex:0 0 100%;scroll-snap-align:center;padding:0 4px}
+.q blockquote{margin:0 auto;max-width:780px;font:italic 400 clamp(1.6rem,3.4vw,2.5rem)/1.25 'Cormorant Garamond',serif;color:var(--wine2)}
+.q cite{display:block;margin-top:22px;font-style:normal;font-weight:700;font-size:.9rem}
+.q cite small{display:block;color:var(--mut);font-weight:500}
+.dots{display:flex;justify-content:center;gap:2px;margin-top:20px}
+.dots button{width:44px;height:44px;border:0;background:none;cursor:pointer;display:grid;place-items:center}
+.dots button::before{content:"";width:8px;height:8px;border-radius:99px;background:#5c142840;transition:.3s}
+.dots button.on::before{width:26px;background:var(--wine)}
+
+/* cta */
+.cta{background:var(--wine2);color:#fff;text-align:center;overflow:hidden}
+.cta h2{font-size:clamp(2.8rem,7vw,5.6rem);color:#fff;line-height:.95}.cta h2 em{color:var(--gold2)}
+.cta p{max-width:600px;margin:0 auto;color:#e8cfc8}
+.cta .row{justify-content:center}.cta .ghost{border-color:#ffffff88;color:#fff}.cta .ghost:hover{background:#fff;color:var(--wine2)}
+.cta .ribbon{top:0;height:100%;opacity:.5}
+
+/* contact */
+.contact{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(40px,6vw,90px);align-items:start}
+@media(max-width:900px){.contact{grid-template-columns:minmax(0,1fr)}}
+.info{margin-top:30px;border-top:1px solid var(--line)}
+.it{display:grid;grid-template-columns:110px 1fr;gap:12px;padding:18px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.it b{font-size:.8rem;color:var(--mut);font-weight:600}
+.it a,.it span{font:500 1.35rem/1.3 'Cormorant Garamond',serif;white-space:nowrap}
+.it .nums{display:flex;flex-wrap:wrap;gap:2px 22px}
+.it a:hover{color:var(--wine)}
+@media(max-width:420px){.it{grid-template-columns:minmax(0,1fr);gap:2px}}
+.socials{display:flex;gap:10px}
+.socials a{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;color:var(--wine);transition:.25s}
+.socials a:hover{background:var(--wine);color:#fff;border-color:var(--wine)}.socials svg{width:18px;height:18px}
+.map{margin-top:22px;border-radius:22px;overflow:hidden;min-height:190px;position:relative;background:var(--paper2)}
+.map iframe{width:100%;height:240px;border:0;display:block}
+.mapph{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:20px;background:radial-gradient(circle at 50% 50%,#fff,transparent 70%),repeating-linear-gradient(35deg,transparent 0 22px,#e7dad2 22px 23px),var(--paper2)}
+.mapph b{font:italic 500 1.4rem 'Cormorant Garamond',serif;color:var(--wine)}
+.mapph .row{justify-content:center;margin-top:10px}
+form{background:#fff;border:1px solid var(--line);border-radius:28px;padding:clamp(24px,4vw,44px);display:grid;gap:18px;box-shadow:0 40px 80px -50px #3a0b1855}
+form h3{font:500 2.1rem/1.1 'Cormorant Garamond',serif;color:var(--wine)}form>p{margin:-10px 0 4px;color:var(--mut);font-size:.92rem}
+.fr{display:grid;grid-template-columns:1fr 1fr;gap:18px}@media(max-width:540px){.fr{grid-template-columns:minmax(0,1fr)}}
+label{display:grid;gap:6px;font-size:.82rem;font-weight:600;color:#4a3a3e}
+input,select,textarea{width:100%;min-height:52px;background:var(--paper);border:1px solid var(--line);color:var(--ink);border-radius:14px;padding:12px 16px;font:16px Manrope,sans-serif;transition:border-color .2s,box-shadow .2s}
+textarea{resize:vertical;min-height:120px}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--wine);box-shadow:0 0 0 4px #5c142815;background:#fff}
+.bad input,.bad select{border-color:#c0392b}
+.err{color:#b3261e;font-size:.78rem;font-weight:500;min-height:1.1em}
+#ok{display:none;padding:16px 18px;border-radius:16px;background:#eef7f1;border:1px solid #1f9d5555;font-size:.92rem}
+#ok.on{display:grid;gap:12px}
+
+/* footer */
+footer{background:var(--wine2);color:#e8cfc8;padding:80px 0 calc(30px + env(safe-area-inset-bottom))}
+.fbig{font:italic 400 clamp(2.6rem,8vw,6.4rem)/.95 'Cormorant Garamond',serif;color:#fff;margin:0 0 56px;padding-bottom:40px;border-bottom:1px solid #ffffff22}
+.fbig span{color:var(--gold2)}
+.fg{display:grid;grid-template-columns:1.3fr 1fr 1fr 1.2fr;gap:36px}
+@media(max-width:860px){.fg{grid-template-columns:1fr 1fr}}@media(max-width:480px){.fg{grid-template-columns:minmax(0,1fr)}}
+footer .logo{color:#fff}footer .logo span{color:#e8cfc8;border-color:#ffffff33}
+footer h4{color:var(--gold2);font-size:.85rem;font-weight:700;margin-bottom:14px}
+footer a{display:block;font-size:.92rem;padding:5px 0;transition:color .2s}footer a:hover{color:#fff}
+.copy{margin-top:56px;padding-top:24px;border-top:1px solid #ffffff22;display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;font-size:.8rem;color:#b9958e}
+
+/* overlays */
+.ov{position:fixed;inset:0;z-index:90;background:#1c060cb3;backdrop-filter:blur(10px);display:grid;place-items:center;padding:20px;opacity:0;pointer-events:none;transition:opacity .35s}
+.ov.on{opacity:1;pointer-events:auto}
+.x{position:absolute;top:14px;right:14px;width:46px;height:46px;border-radius:50%;border:0;background:#fff;color:var(--wine);font-size:1.5rem;cursor:pointer;z-index:3;box-shadow:0 6px 20px #0003}
+.modal{position:relative;width:min(860px,100%);max-height:90vh;overflow:auto;background:var(--paper);border-radius:28px;display:grid;grid-template-columns:.8fr 1.2fr;transform:translateY(24px);transition:transform .4s}
+.ov.on .modal{transform:none}
+.modal .arch{height:100%;min-height:320px;border-radius:0}
+.modal .mb{padding:clamp(26px,4vw,44px)}
+.modal h3{font:500 2.6rem/1 'Cormorant Garamond',serif;color:var(--wine);margin:8px 0 14px}
+.modal .mb>p{color:var(--mut);margin:0 0 22px}
+.modal ul{list-style:none;padding:0;margin:0 0 26px;border-top:1px solid var(--line)}
+.modal li{display:flex;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line);font-weight:500}
+.modal li svg{width:18px;height:18px;color:var(--gold);flex:none}
+@media(max-width:700px){.modal{grid-template-columns:minmax(0,1fr)}.modal .arch{min-height:200px;height:200px}}
+.lbox{width:min(900px,100%);aspect-ratio:4/3;max-height:82vh;border-radius:28px;overflow:hidden;position:relative;isolation:isolate}
+.lbox img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000}
+.lbox .cap{position:absolute;left:0;right:0;bottom:0;padding:60px 26px 22px;background:linear-gradient(transparent,#1c060ccc);color:#fff;font:italic 500 1.6rem 'Cormorant Garamond',serif}
+/* hero video */
+.hero{min-height:100svh;display:flex;align-items:flex-end;padding:calc(150px + env(safe-area-inset-top)) 0 clamp(56px,8vh,96px);background:#2a0812;color:#fff;isolation:isolate}
+.hv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.hshade{position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,#1c060cb3 0%,#1c060c40 30%,#1c060c55 55%,#2a0812f2 100%),linear-gradient(90deg,#3a0b18b3,transparent 70%)}
+.hero .kick{color:var(--gold2)}.hero h1{color:#fff;margin-top:18px}.hero h1 em{color:var(--gold2)}
+.hero .tag{color:#fff}.hero .htop p{color:#f1dcd5}
+.hero .ghost{border-color:#ffffffaa;color:#fff}.hero .ghost:hover{background:#fff;color:var(--wine)}
+.hero .solid{background:var(--gold);color:#2a1606}.hero .solid:hover{background:var(--gold2)}
+.vt{position:absolute;right:max(5vw,20px);top:calc(96px + env(safe-area-inset-top));z-index:3;display:flex;align-items:center;gap:8px;min-height:40px;padding:0 16px;border-radius:99px;border:1px solid #ffffff55;background:#1c060c55;backdrop-filter:blur(8px);color:#fff;font:600 .78rem Manrope,sans-serif;cursor:pointer}
+.vt:hover{background:#1c060c99}
+@media(min-width:1061px){nav:not(.s) .links a{color:#ffffffd9}nav:not(.s) .links a:hover,nav:not(.s) .links a.on{color:#fff}}
+nav:not(.s) .logo{color:#fff}nav:not(.s) .logo span{color:#fff;border-color:#ffffff55}
+nav:not(.s) .jn{background:var(--gold);color:#2a1606}
+/* arch strip */
+.strip{padding:clamp(56px,8vw,96px) 0}
+.strip .arches{margin-top:0}
+.strip .intro{display:grid;grid-template-columns:1fr auto;gap:20px;align-items:end;margin-bottom:40px}
+@media(max-width:700px){.strip .intro{grid-template-columns:minmax(0,1fr)}}
+.cta{background:linear-gradient(#3a0b18e6,#3a0b18f2),var(--ctaimg,none) center/cover}
+.fab{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom));z-index:60;width:58px;height:58px;border-radius:50%;background:var(--wa);display:grid;place-items:center;box-shadow:0 14px 30px -8px #1f9d55aa;transition:transform .25s}
+.fab:hover{transform:scale(1.07)}.fab svg{width:28px;height:28px;color:#fff}
+
+.rev{opacity:0;transform:translateY(30px);transition:opacity 1s cubic-bezier(.2,.7,.2,1),transform 1s cubic-bezier(.2,.7,.2,1)}.rev.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rev{opacity:1;transform:none}.ribbon path{stroke-dashoffset:0}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+ <symbol id="lotus" viewBox="0 0 100 60"><g fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"><path d="M50 4c12 15 12 36 0 52C38 40 38 19 50 4z"/><path d="M50 56C41 37 27 26 10 22c4 18 20 31 40 34z"/><path d="M50 56c9-19 23-30 40-34-4 18-20 31-40 34z"/><path d="M50 56C36 50 18 48 2 50c12 7 30 9 48 6zM50 56c14-6 32-8 48-6-12 7-30 9-48 6z"/></g></symbol>
+ <symbol id="iArrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+ <symbol id="iCheck" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+ <symbol id="iDance" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="26" cy="8" r="4"/><path d="M25 13l-2 13M24 16l9-6 4-6M23 17l-10 4-5-3M23 26c-5 6-9 12-11 18h26c-3-6-8-12-15-18z"/></g></symbol>
+ <symbol id="iHip" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 26a16 16 0 0 1 32 0"/><rect x="5" y="25" width="8" height="13" rx="3"/><rect x="35" y="25" width="8" height="13" rx="3"/><path d="M20 32l3-5 3 9 3-6"/></g></symbol>
+ <symbol id="iZumba" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M24 40S6 30 6 17a9 9 0 0 1 18-2 9 9 0 0 1 18 2c0 13-18 23-18 23z"/><path d="M10 24h8l3-6 5 12 3-6h9"/></g></symbol>
+ <symbol id="iKarate" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 20c6 3 30 3 36 0M6 20v6c6 3 30 3 36 0v-6"/><path d="M20 26l-6 16M28 26l6 16"/><rect x="19" y="20" width="10" height="9" rx="2"/></g></symbol>
+ <symbol id="iBook" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M24 12c-5-4-12-4-18-2v28c6-2 13-2 18 2 5-4 12-4 18-2V10c-6-2-13-2-18 2zM24 12v28"/><path d="M11 18h7M11 24h7M30 18h7M30 24h7"/></g></symbol>
+ <symbol id="iDress" viewBox="0 0 48 64"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M24 4a3 3 0 1 1 3 3c-2 0-3 1-3 3M6 18l18-8 18 8"/><path d="M17 16l3 10-6 6c-4 10-6 18-8 28h36c-2-10-4-18-8-28l-6-6 3-10"/><path d="M14 32h20M10 46c5 2 23 2 28 0M8 54c6 2 26 2 32 0"/></g></symbol>
+ <symbol id="iJewel" viewBox="0 0 48 64"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 10c4 18 32 18 36 0"/><circle cx="24" cy="30" r="7"/><path d="M24 37v8M18 34l-4 8M30 34l4 8"/><circle cx="24" cy="48" r="3"/><circle cx="13" cy="45" r="2.5"/><circle cx="35" cy="45" r="2.5"/><path d="M24 26l2 4-2 4-2-4z"/></g></symbol>
+ <symbol id="iWa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2c0 1.3.9 2.5 1 2.7.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></symbol>
+ <symbol id="iIg" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></g></symbol>
+ <symbol id="iFb" viewBox="0 0 24 24"><path fill="currentColor" d="M14 8h3V4h-3a4 4 0 0 0-4 4v2H7v4h3v8h4v-8h3l1-4h-4V8z"/></symbol>
+</defs></svg>
+
+<nav id="nav"><div class="w">
+ <a href="#home" class="logo" aria-label="RDA Dance Academy home"><svg><use href="#lotus"/></svg><b>RDA</b><span>Dance<br>Academy</span></a>
+ <div class="links" id="links">
+  <a href="#home">Home</a><a href="#about">About Us</a><a href="#programs">Our Programs</a><a href="#instructors">Instructors</a><a href="#studio">Costume Studio</a><a href="#gallery">Gallery</a><a href="#contact">Contact Us</a>
+ </div>
+ <a class="btn solid jn" href="#contact">Join Now</a>
+ <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="links"><i></i><i></i><i></i></button>
+</div></nav>
+
+<header class="hero" id="home">
+ <video class="hv" id="hv" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video>
+ <div class="hshade"></div>
+ <button class="vt" id="vt" aria-label="Pause background video">❚❚ Pause</button>
+ <div class="w">
+ <div class="htop">
+  <div>
+   <div class="kick"><svg><use href="#lotus"/></svg>Salmiya · Abbasiya · Kuwait</div>
+   <h1>RDA Dance <em>Academy</em></h1>
+  </div>
+  <div>
+   <p class="tag">Move with passion.<br>Dance with confidence.</p>
+   <p>From little dancers taking their first steps to adults discovering their rhythm, RDA brings together dance, fitness, creativity and learning under one roof.</p>
+   <div class="row"><a class="btn solid" href="#programs">Explore Our Programs <svg><use href="#iArrow"/></svg></a><a class="btn ghost" href="#contact">Join RDA Today</a></div>
+  </div>
+ </div>
+</div></header>
+
+<div class="ticker" aria-hidden="true"><div id="ticker"></div></div>
+
+<section class="strip"><div class="w">
+ <div class="intro rev"><div><div class="kick"><svg><use href="#lotus"/></svg>Life at RDA</div><h2 style="margin-bottom:0">Find your <em>rhythm</em></h2></div><a class="btn ghost" href="#gallery">View the gallery <svg><use href="#iArrow"/></svg></a></div>
+ <div class="arches" id="heroArches">
+  <svg class="ribbon" viewBox="0 0 1200 520" preserveAspectRatio="none" aria-hidden="true">
+   <path d="M-20 420C180 300 260 120 420 160s120 260 300 250 220-330 440-310" stroke="#d99a2b" stroke-width="2.4"/>
+   <path d="M-20 460C200 380 300 200 460 230s140 220 300 200 240-300 400-250" stroke="#ffffff" stroke-opacity=".75" stroke-width="1.4"/>
+  </svg>
+ </div>
+</div></section>
+
+<section id="about"><div class="w about">
+ <div class="aframe rev"><div class="arch" id="aboutArch"></div><div class="seal"><div><b>6</b>programs,<br>one roof</div></div></div>
+ <div class="rev">
+  <div class="kick"><svg><use href="#lotus"/></svg>About RDA</div>
+  <h2>More than just a <em>dance academy</em></h2>
+  <p class="lead">RDA Dance Academy is a vibrant learning and creative space in Kuwait, bringing together dance, fitness, martial arts and educational activities. We believe every individual has a unique talent waiting to be discovered.</p>
+  <p class="lead" style="margin-top:14px">Our mission is to create an encouraging environment where students can learn, perform, grow and express themselves with confidence.</p>
+  <ul class="ticks" id="ticks"></ul>
+  <div class="facts"><div><b>2</b>Branches in Kuwait</div><div><b>6</b>Programs</div><div><b>All</b>Age groups welcome</div></div>
+ </div>
+</div></section>
+
+<section id="programs" style="padding-top:0"><div class="w">
+ <div class="head rev"><div><div class="kick"><svg><use href="#lotus"/></svg>What We Offer</div><h2>Explore our <em>programs</em></h2></div><p class="lead">Different passions. One destination. Endless possibilities.</p></div>
+ <div class="plist" id="plist"></div>
+</div></section>
+
+<section class="band"><svg class="deco" aria-hidden="true"><use href="#lotus"/></svg><div class="w">
+ <div class="head rev"><div><div class="kick"><svg><use href="#lotus"/></svg>Why RDA</div><h2>Why families <em>choose RDA</em></h2></div><p class="lead">One welcoming home for dance, fitness, martial arts, learning and performance.</p></div>
+ <div class="why" id="why"></div>
+</div></section>
+
+<section id="instructors"><div class="w">
+ <div class="head rev"><div><div class="kick"><svg><use href="#lotus"/></svg>Our Team</div><h2>Meet our <em>instructors</em></h2></div><p class="lead">Passionate people. Inspiring teachers. Extraordinary talent.</p></div>
+ <div class="team" id="team"></div>
+ <p class="note">Instructor names, photos and bios are placeholders until supplied by RDA.</p>
+</div></section>
+
+<section class="studio" id="studio"><div class="w">
+ <div class="head rev"><div><div class="kick"><svg><use href="#lotus"/></svg>Costume Boutique</div><h2>RDA <em>Costume Studio</em></h2></div><p class="lead">Every performance deserves the perfect look. Dance costumes, traditional outfits and accessories — available for rental.</p></div>
+ <div class="chips" id="cchips" role="toolbar" aria-label="Filter costumes"></div>
+ <div class="cgrid" id="cgrid"></div>
+ <p class="note" style="color:#7a5a5a">Costume listings and photos are samples — replace with RDA’s real collection.</p>
+ <div class="boutique"><p>Find the perfect outfit for your next performance.</p><a class="btn goldb" id="rentAll" target="_blank" rel="noopener"><svg><use href="#iWa"/></svg>Enquire About Costume Rentals</a></div>
+</div></section>
+
+<section id="gallery"><div class="w">
+ <div class="head rev"><div><div class="kick"><svg><use href="#lotus"/></svg>Gallery</div><h2>Moments that <em>make us proud</em></h2></div><div class="chips" id="gchips" role="toolbar" aria-label="Filter gallery" style="justify-self:end;margin:0"></div></div>
+ <div class="mas" id="ggrid"></div>
+ <p class="note">Photos shown are free stock images (Pexels) until RDA’s own photos are added.</p>
+</div></section>
+
+<section style="padding-top:0"><div class="w">
+ <div class="head rev"><div><div class="kick"><svg><use href="#lotus"/></svg>Achievements</div><h2>Celebrating <em>every achievement</em></h2></div><p class="lead">Competitions, awards, stage performances and milestones — showcased here as RDA students shine.</p></div>
+ <div class="ach rev">
+  <div><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 6h20v12a10 10 0 0 1-20 0zM14 10H6c0 8 4 12 9 12M34 10h8c0 8-4 12-9 12M24 28v8M16 42h16l-2-6H18z"/></svg><h3>Awards &amp; Recognitions</h3><p>Competition results and honours earned by RDA students.</p></div>
+  <div><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h40v6c-6 0-6 6-10 6s-4-6-10-6-6 6-10 6-4-6-10-6zM8 20v20M40 20v20M4 40h40"/><circle cx="24" cy="30" r="4"/></svg><h3>Stage Performances</h3><p>Annual shows, cultural events and community stages.</p></div>
+  <div><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M24 4l6 13 14 2-10 10 2 14-12-7-12 7 2-14L4 19l14-2z"/></svg><h3>Student Milestones</h3><p>First performances, new belts, grades and personal bests.</p></div>
+ </div>
+ <div class="quotes rev">
+  <svg aria-hidden="true"><use href="#lotus"/></svg>
+  <div class="qtrack" id="qtrack"></div>
+  <div class="dots" id="qdots" role="tablist" aria-label="Choose testimonial"></div>
+  <p class="note" style="margin-top:8px">Reviews are placeholders — replace with real feedback from RDA families.</p>
+ </div>
+</div></section>
+
+<section class="cta">
+ <svg class="ribbon" viewBox="0 0 1200 400" preserveAspectRatio="none" aria-hidden="true"><path d="M-20 320C200 200 300 60 500 120s200 220 400 160 200-200 320-180" stroke="#f0c46a" stroke-width="1.6"/></svg>
+ <div class="w rev" style="position:relative;z-index:3">
+  <h2>Ready to begin your <em>RDA journey?</em></h2>
+  <p>Whether you want to dance, stay fit, learn new skills or explore our costume collection, there is something special waiting for you at RDA.</p>
+  <div class="row"><a class="btn goldb" href="#contact">Join Our Classes</a><a class="btn ghost" href="#contact">Contact Us</a></div>
+ </div>
+</section>
+
+<section id="contact"><div class="w contact">
+ <div class="rev">
+  <div class="kick"><svg><use href="#lotus"/></svg>Contact</div><h2>Let’s <em>connect</em></h2>
+  <p class="lead">Visit us, call, or message us on WhatsApp — we’ll help you find the right class.</p>
+  <div class="info">
+   <div class="it"><b>Location</b><span>Kuwait — Salmiya · Abbasiya</span></div>
+   <div class="it"><b>Call</b><div class="nums"><a href="tel:+96550664046">+965 5066 4046</a><a href="tel:+96590997081">+965 9099 7081</a></div></div>
+   <div class="it"><b>Follow</b><div class="socials"><a id="ig" target="_blank" rel="noopener" aria-label="Instagram"><svg><use href="#iIg"/></svg></a><a id="fb" target="_blank" rel="noopener" aria-label="Facebook"><svg><use href="#iFb"/></svg></a></div></div>
+  </div>
+  <div class="row" style="margin-top:22px"><a class="btn wa" id="wa1" target="_blank" rel="noopener"><svg><use href="#iWa"/></svg>WhatsApp 5066 4046</a><a class="btn wa" id="wa2" target="_blank" rel="noopener"><svg><use href="#iWa"/></svg>WhatsApp 9099 7081</a></div>
+  <div class="map" id="map"></div>
+ </div>
+ <form id="form" novalidate class="rev">
+  <h3>Send an enquiry</h3><p>Share your details and we’ll continue the conversation on WhatsApp.</p>
+  <label>Full Name<input id="fName" autocomplete="name" placeholder="Your name"><span class="err"></span></label>
+  <div class="fr">
+   <label>Phone Number<input id="fPhone" type="tel" autocomplete="tel" placeholder="+965 …"><span class="err"></span></label>
+   <label>Email Address<input id="fEmail" type="email" autocomplete="email" placeholder="you@email.com"><span class="err"></span></label>
+  </div>
+  <label>Interested Program<select id="fProg"></select><span class="err"></span></label>
+  <label>Message<textarea id="fMsg" placeholder="Age of the student, preferred branch, timings…"></textarea></label>
+  <button class="btn solid" type="submit" style="width:100%"><svg><use href="#iWa"/></svg>Send Enquiry via WhatsApp</button>
+  <div id="ok" role="status"></div>
+ </form>
+</div></section>
+
+<footer><div class="w">
+ <p class="fbig">Where passion <span>meets performance.</span></p>
+ <div class="fg">
+  <div><a href="#home" class="logo"><svg><use href="#lotus"/></svg><b>RDA</b><span>Dance<br>Academy</span></a><p style="margin:18px 0 0;font-size:.92rem;max-width:280px">Dance, fitness, martial arts, tuition and costume rentals in Salmiya and Abbasiya, Kuwait.</p></div>
+  <div><h4>Quick Links</h4><a href="#about">About Us</a><a href="#programs">Programs</a><a href="#instructors">Instructors</a><a href="#studio">Costume Studio</a><a href="#gallery">Gallery</a><a href="#contact">Contact</a></div>
+  <div><h4>Our Programs</h4><div id="fprog"></div></div>
+  <div><h4>Contact</h4><a>Kuwait — Salmiya &amp; Abbasiya</a><a href="tel:+96550664046">+965 5066 4046</a><a href="tel:+96590997081">+965 9099 7081</a></div>
+ </div>
+ <div class="copy"><span>© 2026 RDA Dance Academy. All Rights Reserved.</span><span>Salmiya · Abbasiya · Kuwait</span></div>
+</div></footer>
+
+<a class="fab" id="fab" target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><svg><use href="#iWa"/></svg></a>
+<div class="ov" id="pm" role="dialog" aria-modal="true" aria-label="Program details"><div class="modal" id="pmBox"></div></div>
+<div class="ov" id="lb" role="dialog" aria-modal="true" aria-label="Photo viewer"><button class="x" aria-label="Close">×</button><div class="lbox" id="lbBox"></div></div>
+
+<script>
+{
+// ================= EDITABLE CONTENT =================
+// Photos: any `img` field takes a path or URL (e.g. "img/zumba.jpg"). Current photos and videos are free-licence
+// stock from Pexels (pexels.com/license) — swap in RDA's own photos when available. P(id) builds a Pexels image URL.
+const P=(id,w=1200)=>`https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg?auto=compress&cs=tinysrgb&w=${w}`;
+const HERO_VIDEO={
+ desktop:{mp4:"https://videos.pexels.com/video-files/4459712/4459712-hd_1920_1080_24fps.mp4",poster:"https://images.pexels.com/videos/4459712/pexels-photo-4459712.jpeg?auto=compress&w=1600"},
+ mobile:{mp4:"https://videos.pexels.com/video-files/35343981/14975250_1080_1920_25fps.mp4",poster:"https://images.pexels.com/videos/35343981/pexels-photo-35343981.jpeg?auto=compress&w=900"}
+};
+const CTA_IMG="https://images.pexels.com/videos/8751973/pexels-photo-8751973.jpeg?auto=compress&w=1600";
+const WA1="96550664046", WA2="96590997081";
+const SOCIAL={instagram:"#", facebook:"#"};      // add real profile URLs
+const MAP_EMBED="";                              // paste a Google Maps embed src for a live map
+const HERO=[                                     // the four arches in the hero
+ {cap:"Kids Bollywood",sub:"Little stars",img:P(30481580,800),ic:"iDance",f:0},
+ {cap:"Hip-Hop",sub:"Kids · Teens · Adults",img:P(8973450,800),ic:"iHip",f:1},
+ {cap:"Zumba Fitness",sub:"Dance fitness",img:P(4090009,800),ic:"iZumba",f:2},
+ {cap:"Costume Studio",sub:"Rentals",img:P(34717650,800),ic:"iDress",f:3}
+];
+const ABOUT_IMG=P(34717625,1000);
+const HIGHLIGHTS=["Professional training","Experienced instructors","Friendly environment","Performance opportunities","All age groups","Confidence & discipline"];
+const PROGRAMS=[
+ {n:"Kids Bollywood Dance",ic:"iDance",f:0,tag:"Kids",img:P(30481581,900),d:"Introduce your little stars to the exciting world of Bollywood dance. Our classes combine fun choreography, rhythm, coordination and confidence-building activities.",h:["Bollywood choreography","Rhythm and coordination","Stage performance opportunities","Confidence development"]},
+ {n:"Hip-Hop Dance",ic:"iHip",f:3,tag:"Kids · Teens · Adults",img:P(8927329,900),d:"Discover the power of movement through hip-hop. Learn exciting choreography, develop freestyle skills and express your personality through dance.",h:["Hip-hop fundamentals","Freestyle movement","Musicality","Performance skills"]},
+ {n:"Zumba Fitness",ic:"iZumba",f:2,tag:"Fitness",img:P(8957662,900),d:"Make fitness exciting with music, movement and energy. Our Zumba sessions combine dance-inspired workouts with an enjoyable group fitness experience.",h:["Full-body movement","Dance fitness routines","Group workout sessions","Fun and energetic environment"]},
+ {n:"Karate Classes",ic:"iKarate",f:1,tag:"Martial Arts",img:P(7045594,900),d:"Build strength, discipline, confidence and self-control through structured karate training.",h:["Basic martial arts techniques","Discipline and respect","Physical fitness","Confidence and coordination"]},
+ {n:"All-Subject Tuition",ic:"iBook",f:4,tag:"Academics",img:P(5088179,900),d:"Support academic growth with structured learning and guidance in an encouraging environment.",h:["Academic support","Subject-focused learning","Individual attention","Positive learning environment"]},
+ {n:"RDA Costume Studio",ic:"iDress",f:0,tag:"Rentals",img:P(33638418,900),d:"Discover the perfect outfit for every performance. Explore dance costumes, traditional outfits and accessories available for rental.",h:[],href:"#studio"}
+];
+const WHY=[
+ ["Experienced Instructors","Learn from passionate instructors who guide students with dedication.",'<circle cx="24" cy="14" r="7"/><path d="M10 42c0-8 6-14 14-14s14 6 14 14M30 30l4 4 7-8"/>'],
+ ["Multiple Programs Under One Roof","Dance, fitness, karate, tuition and costume services.",'<path d="M6 22L24 8l18 14M10 19v23h28V19"/><path d="M20 42V30h8v12"/>'],
+ ["Friendly Learning Environment","A welcoming space for children, teenagers and adults.",'<circle cx="16" cy="16" r="5"/><circle cx="32" cy="16" r="5"/><path d="M6 38c0-6 4-10 10-10s10 4 10 10M22 38c0-6 4-10 10-10s10 4 10 10"/>'],
+ ["Performance Opportunities","Give students opportunities to showcase their talent on stage.",'<path d="M4 8h40v6c-6 0-6 6-10 6s-4-6-10-6-6 6-10 6-4-6-10-6zM8 20v20M40 20v20M4 40h40"/>'],
+ ["Confidence & Personality","Encourage creativity, discipline, teamwork and self-expression.",'<path d="M24 4l5 11 12 1-9 8 3 12-11-6-11 6 3-12-9-8 12-1z"/>'],
+ ["Passion-Driven Training","We focus on learning, improvement and enjoyment.",'<path d="M24 42c-9-4-14-11-14-18 0-6 4-10 7-13 0 5 3 7 5 7 0-6 3-11 8-14-1 6 8 10 8 20 0 8-5 14-14 18z"/>']
+];
+const INSTRUCTORS=[
+ {name:"Instructor Name",sp:"Kids Bollywood Dance",bio:"Short bio, experience and training background.",img:"",f:0},
+ {name:"Instructor Name",sp:"Hip-Hop Dance",bio:"Short bio, experience and training background.",img:"",f:1},
+ {name:"Instructor Name",sp:"Zumba Fitness",bio:"Short bio, certifications and fitness background.",img:"",f:2},
+ {name:"Instructor Name",sp:"Karate",bio:"Short bio, belt rank and years of practice.",img:"",f:3},
+ {name:"Instructor Name",sp:"Academic Tuition",bio:"Short bio, subjects taught and experience.",img:"",f:4}
+];
+const COST_CATS=["All","Bharatanatyam","Classical","Bollywood","Traditional","Accessories","Ornaments"];
+const COSTUMES=[
+ {name:"Bharatanatyam Performance Costume",cat:"Bharatanatyam",sizes:"Kids & adults",rent:"On enquiry",img:P(34717650,800),f:0},
+ {name:"Classical Dance Costume Set",cat:"Classical",sizes:"Kids & adults",rent:"On enquiry",img:P(15030443,800),f:3},
+ {name:"Bollywood Lehenga Set",cat:"Bollywood",sizes:"Kids & adults",rent:"On enquiry",img:P(30365603,800),f:1},
+ {name:"Traditional Outfit",cat:"Traditional",sizes:"Kids & adults",rent:"On enquiry",img:P(30889688,800),f:2},
+ {name:"Ghungroo Ankle Bells",cat:"Accessories",sizes:"One size",rent:"On enquiry",img:P(30481585,800),f:4},
+ {name:"Temple Jewellery Set",cat:"Ornaments",sizes:"One size",rent:"On enquiry",img:P(33154729,800),f:2}
+];
+const GAL_CATS=["All","Kids Dance","Bollywood","Zumba","Events","Performances"];
+const GALLERY=[
+ {cat:"Kids Dance",cap:"Energy in every class",h:300,img:P(7337604,900)},{cat:"Bollywood",cap:"Festive celebrations",h:400,img:P(8819342,900)},
+ {cat:"Zumba",cap:"Zumba session",h:280,img:P(13409546,900)},{cat:"Performances",cap:"Classical on stage",h:430,img:P(34717652,900)},
+ {cat:"Events",cap:"Celebration night",h:300,img:P(8819341,900)},{cat:"Kids Dance",cap:"Young performers",h:380,img:P(30481580,900)},
+ {cat:"Performances",cap:"Hip-hop battle",h:300,img:P(15556644,900)},{cat:"Bollywood",cap:"Bollywood colours",h:360,img:P(30365643,900)},
+ {cat:"Zumba",cap:"Dance fitness",h:300,img:P(39205165,900)},{cat:"Events",cap:"Cultural parade",h:340,img:P(18906834,900)},
+ {cat:"Bollywood",cap:"Grace in motion",h:400,img:P(40212208,900)},{cat:"Performances",cap:"Temple dance",h:320,img:P(26856873,900)}
+];
+const TESTIMONIALS=[
+ {q:"Add a review from an RDA parent here.",who:"Parent name",role:"Parent"},
+ {q:"Add a review from an RDA student here.",who:"Student name",role:"Student"},
+ {q:"Add a review from an adult member here.",who:"Member name",role:"Zumba member"}
+];
+// ================= CODE =================
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const wa=(t,n=WA1)=>`https://wa.me/${n}?text=${encodeURIComponent(t)}`;
+const vb=id=>id=="iDress"||id=="iJewel"?"0 0 48 64":"0 0 48 48";
+// placeholder artwork (or real photo when img is set)
+// placeholder art always sits underneath; a photo covers it, and removes itself if it fails to load
+const photo=(img,alt)=>img?`<img src="${esc(img)}" alt="${esc(alt)}" loading="lazy" decoding="async" onerror="this.remove()">`:"";
+const art=(img,alt,f,ic)=>`<div class="fill f${f%5}"><div class="motif"></div>${ic?`<svg viewBox="${vb(ic)}"><use href="#${ic}"/></svg>`:""}</div>${photo(img,alt)}`;
+const arrow=`<svg><use href="#iArrow"/></svg>`;
+
+// hero arches
+$("#heroArches").insertAdjacentHTML("afterbegin",HERO.map(a=>`<figure class="arch" style="margin:0">${art(a.img,a.cap,a.f,a.ic)}<figcaption class="cap">${esc(a.cap)}<small>${esc(a.sub)}</small></figcaption></figure>`).join(""));
+$("#aboutArch").innerHTML=art(ABOUT_IMG,"RDA students",1,"iDance");
+$("#ticks").innerHTML=HIGHLIGHTS.map(h=>`<li><svg><use href="#iCheck"/></svg>${esc(h)}</li>`).join("");
+
+// hero video
+const hv=$("#hv"),vt=$("#vt"),still=matchMedia("(prefers-reduced-motion:reduce)").matches;
+const pickV=()=>matchMedia("(max-width:700px)").matches?HERO_VIDEO.mobile:HERO_VIDEO.desktop;
+const setV=()=>{const v=pickV();if(hv.dataset.src===v.mp4)return;hv.dataset.src=v.mp4;hv.poster=v.poster;hv.src=v.mp4;if(!still)hv.play().catch(()=>{})};
+setV();matchMedia("(max-width:700px)").addEventListener("change",setV);
+if(still){hv.removeAttribute("autoplay");hv.pause()}
+const vLabel=()=>{const p=hv.paused;vt.textContent=p?"▶ Play":"❚❚ Pause";vt.setAttribute("aria-label",(p?"Play":"Pause")+" background video")};
+vt.addEventListener("click",()=>{hv.paused?hv.play().catch(()=>{}):hv.pause()});
+hv.addEventListener("play",vLabel);hv.addEventListener("pause",vLabel);vLabel();
+document.querySelector(".cta").style.setProperty("--ctaimg",`url("${CTA_IMG}")`);
+
+// links
+const hello="Hello RDA Dance Academy, I would like to enquire about your programs.";
+$("#wa1").href=wa(hello);$("#wa2").href=wa(hello,WA2);$("#fab").href=wa(hello);
+$("#rentAll").href=wa("Hello RDA Costume Studio, I would like to enquire about costume rentals.");
+$("#ig").href=SOCIAL.instagram;$("#fb").href=SOCIAL.facebook;
+const mq=q=>`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}`;
+$("#map").innerHTML=MAP_EMBED?`<iframe src="${esc(MAP_EMBED)}" loading="lazy" title="RDA on Google Maps"></iframe>`:
+ `<div class="mapph"><div><b>Find your nearest branch</b><div class="row"><a class="btn ghost sm" target="_blank" rel="noopener" href="${mq("RDA Dance Academy Salmiya Kuwait")}">Salmiya ↗</a><a class="btn ghost sm" target="_blank" rel="noopener" href="${mq("RDA Dance Academy Abbasiya Kuwait")}">Abbasiya ↗</a></div></div></div>`;
+
+// ticker
+const tk=["Bollywood","Hip-Hop","Zumba","Karate","Tuition","Costume Studio","Stage Performances","All Ages"];
+$("#ticker").innerHTML=[...tk,...tk].map(t=>`<span>${t}<svg><use href="#lotus"/></svg></span>`).join("");
+
+// programs
+$("#plist").innerHTML=PROGRAMS.map((p,i)=>`<button class="prog rev" data-i="${i}"><div class="th">${art(p.img,p.n,p.f,p.ic)}</div><div><h3>${p.n}</h3><span class="tg">${p.tag}</span></div><p>${p.d}</p><span class="go">${arrow}</span></button>`).join("");
+$("#fprog").innerHTML=PROGRAMS.map(p=>`<a href="${p.href||"#programs"}">${p.n}</a>`).join("");
+$("#fProg").innerHTML=`<option value="">Select a program</option>`+PROGRAMS.map(p=>`<option>${p.n}</option>`).join("");
+
+const pm=$("#pm"),lb=$("#lb");let lastFocus=null;
+const open=o=>{lastFocus=document.activeElement;o.classList.add("on");document.body.style.overflow="hidden";setTimeout(()=>o.querySelector(".x")?.focus(),60)};
+const close=o=>{o.classList.remove("on");document.body.style.overflow="";lastFocus?.focus()};
+$("#plist").addEventListener("click",e=>{const b=e.target.closest("[data-i]");if(!b)return;const p=PROGRAMS[+b.dataset.i];
+ if(p.href){document.querySelector(p.href).scrollIntoView({behavior:"smooth"});return}
+ $("#pmBox").innerHTML=`<button class="x" aria-label="Close">×</button><div class="arch">${art(p.img,p.n,p.f,p.ic)}</div><div class="mb"><span class="tg" style="color:var(--gold);font-weight:700;font-size:.8rem">${p.tag}</span><h3>${p.n}</h3><p>${p.d}</p><ul>${p.h.map(x=>`<li><svg><use href="#iCheck"/></svg>${x}</li>`).join("")}</ul><div class="row" style="margin-top:0"><a class="btn wa" target="_blank" rel="noopener" href="${wa("Hello RDA, I would like to know more about "+p.n+".")}"><svg><use href="#iWa"/></svg>Enquire on WhatsApp</a><a class="btn ghost" href="#contact" data-close>Use the form</a></div></div>`;
+ open(pm)});
+pm.addEventListener("click",e=>{if(e.target===pm||e.target.closest(".x")||e.target.closest("[data-close]"))close(pm)});
+lb.addEventListener("click",e=>{if(e.target===lb||e.target.closest(".x"))close(lb)});
+addEventListener("keydown",e=>{if(e.key==="Escape")[pm,lb].forEach(o=>o.classList.contains("on")&&close(o))});
+
+// why
+$("#why").innerHTML=WHY.map(w=>`<div class="rev"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${w[2]}</svg><h3>${w[0]}</h3><p>${w[1]}</p></div>`).join("");
+
+// team
+$("#team").innerHTML=INSTRUCTORS.map(t=>`<div class="tm rev"><div class="arch">${t.img?`<img src="${esc(t.img)}" alt="${esc(t.name)}" loading="lazy">`:`<div class="fill f${t.f}"><div class="motif"></div></div><div class="ini">${esc(t.sp[0])}</div>`}</div><h3>${esc(t.name)}</h3><span class="sp">${esc(t.sp)}</span><p>${esc(t.bio)}</p></div>`).join("");
+
+// chips
+const chips=(el,list,fn)=>{el.innerHTML=list.map((c,i)=>`<button class="chip${i?"":" on"}" aria-pressed="${!i}">${c}</button>`).join("");
+ el.addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;el.querySelectorAll(".chip").forEach(x=>{x.classList.remove("on");x.setAttribute("aria-pressed","false")});b.classList.add("on");b.setAttribute("aria-pressed","true");fn(b.textContent)})};
+
+// costumes
+const drawCost=f=>{$("#cgrid").innerHTML=COSTUMES.filter(c=>f=="All"||c.cat==f).map(c=>{const ic=c.cat=="Accessories"||c.cat=="Ornaments"?"iJewel":"iDress";
+ return `<article class="cost"><div class="arch">${art(c.img,c.name,c.f,ic)}</div><div class="tx"><em>${esc(c.cat)}</em><h3>${esc(c.name)}</h3><div class="meta"><span>Sizes <b>${esc(c.sizes)}</b></span><span>Rental <b>${esc(c.rent)}</b></span></div><a class="btn ghost sm" target="_blank" rel="noopener" href="${wa(`Hello RDA Costume Studio, I am interested in renting: ${c.name} (${c.cat}).`)}"><svg><use href="#iWa"/></svg>Enquire</a></div></article>`}).join("")};
+chips($("#cchips"),COST_CATS,drawCost);drawCost("All");
+
+// gallery
+const gIcons={"Kids Dance":"iDance","Bollywood":"iDance","Zumba":"iZumba","Events":"lotus","Performances":"iDance"};
+const gFill=(g,i)=>`<div class="fill f${i%5}"><div class="motif"></div><svg viewBox="${gIcons[g.cat]=="lotus"?"0 0 100 60":"0 0 48 48"}"><use href="#${gIcons[g.cat]}"/></svg></div>${photo(g.img,g.cap)}`;
+const drawGal=f=>{$("#ggrid").innerHTML=GALLERY.map((g,i)=>({...g,i})).filter(g=>f=="All"||g.cat==f).map(g=>`<button class="tile" data-g="${g.i}" style="height:${g.h}px" aria-label="Open ${esc(g.cap)}">${gFill(g,g.i)}<span class="cap">${esc(g.cap)}<small>${esc(g.cat)}</small></span></button>`).join("")};
+chips($("#gchips"),GAL_CATS,drawGal);drawGal("All");
+$("#ggrid").addEventListener("click",e=>{const t=e.target.closest(".tile");if(!t)return;const i=+t.dataset.g,g=GALLERY[i];
+ $("#lbBox").innerHTML=gFill(g,i)+`<div class="cap">${esc(g.cap)}</div>`;open(lb)});
+
+// testimonials
+const qt=$("#qtrack"),qd=$("#qdots");let qi=0,qTimer;
+qt.innerHTML=TESTIMONIALS.map(t=>`<div class="q"><blockquote>“${esc(t.q)}”</blockquote><cite>${esc(t.who)}<small>${esc(t.role)}</small></cite></div>`).join("");
+qd.innerHTML=TESTIMONIALS.map((_,i)=>`<button role="tab" aria-label="Testimonial ${i+1}"></button>`).join("");
+const goQ=i=>{qi=(i+TESTIMONIALS.length)%TESTIMONIALS.length;qt.scrollTo({left:qt.clientWidth*qi,behavior:"smooth"})};
+const markQ=()=>{qi=Math.round(qt.scrollLeft/(qt.clientWidth||1));[...qd.children].forEach((b,j)=>{b.classList.toggle("on",j==qi);b.setAttribute("aria-selected",j==qi)})};
+qt.addEventListener("scroll",()=>requestAnimationFrame(markQ),{passive:true});markQ();
+const restart=()=>{clearInterval(qTimer);if(!matchMedia("(prefers-reduced-motion:reduce)").matches)qTimer=setInterval(()=>goQ(qi+1),6500)};restart();
+qd.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;goQ([...qd.children].indexOf(b));restart()});
+qt.addEventListener("pointerdown",()=>clearInterval(qTimer));
+
+// nav
+const nav=$("#nav"),burger=$("#burger"),links=$("#links");
+const onScroll=()=>nav.classList.toggle("s",scrollY>30);addEventListener("scroll",onScroll,{passive:true});onScroll();
+burger.addEventListener("click",()=>{const o=links.classList.toggle("open");burger.setAttribute("aria-expanded",o)});
+links.addEventListener("click",()=>{links.classList.remove("open");burger.setAttribute("aria-expanded","false")});
+const secIO=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting)$$(".links a").forEach(a=>a.classList.toggle("on",a.getAttribute("href")=="#"+x.target.id))}),{rootMargin:"-45% 0px -50% 0px"});
+["home","about","programs","instructors","studio","gallery","contact"].forEach(id=>secIO.observe(document.getElementById(id)));
+
+// reveal
+const revIO=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add("in");revIO.unobserve(x.target)}}),{threshold:.1});
+$$(".rev").forEach(r=>revIO.observe(r));
+
+// form
+const form=$("#form"),ok=$("#ok");
+const setErr=(el,msg)=>{const l=el.closest("label");l.classList.toggle("bad",!!msg);l.querySelector(".err").textContent=msg;return !msg};
+const rules={"#fName":v=>v.trim().length<2?"Please enter your full name.":"","#fPhone":v=>/^\+?[\d\s-]{7,16}$/.test(v.trim())?"":"Enter a valid phone number.","#fEmail":v=>/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v.trim())?"":"Enter a valid email address.","#fProg":v=>v?"":"Please choose a program."};
+Object.entries(rules).forEach(([s,fn])=>{const el=$(s);el.addEventListener(el.tagName=="SELECT"?"change":"input",()=>{if(el.closest("label").classList.contains("bad"))setErr(el,fn(el.value))})});
+form.addEventListener("submit",e=>{e.preventDefault();let first=null;
+ Object.entries(rules).forEach(([s,fn])=>{const el=$(s);if(!setErr(el,fn(el.value))&&!first)first=el});
+ if(first){ok.classList.remove("on");first.focus();return}
+ const url=wa(`Hello RDA Dance Academy!\n\nName: ${$("#fName").value.trim()}\nPhone: ${$("#fPhone").value.trim()}\nEmail: ${$("#fEmail").value.trim()}\nProgram: ${$("#fProg").value}\n\n${$("#fMsg").value.trim()}`);
+ ok.innerHTML=`<span>Thank you! Your enquiry is ready — tap below to send it to RDA on WhatsApp.</span><a class="btn wa" target="_blank" rel="noopener" href="${url}"><svg><use href="#iWa"/></svg>Open WhatsApp</a>`;
+ ok.classList.add("on");try{window.open(url,"_blank","noopener")}catch(_){}
+});
+}
+</script>
+</body>
+</html>
