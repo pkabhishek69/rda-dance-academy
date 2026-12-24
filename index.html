@@ -284,6 +284,60 @@ nav:not(.s) .jn{background:var(--gold);color:#2a1606}
 .strip .intro{display:grid;grid-template-columns:1fr auto;gap:20px;align-items:end;margin-bottom:40px}
 @media(max-width:700px){.strip .intro{grid-template-columns:minmax(0,1fr)}}
 .cta{background:linear-gradient(#3a0b18e6,#3a0b18f2),var(--ctaimg,none) center/cover}
+
+/* ===== Maroon theme ===== */
+:root{--paper:#5c1428;--paper2:#4b1022;--blush:#420d1d;--wine:#f0c46a;--ink:#fbf1ec;--mut:#e6cbc5;--line:#ffffff26;color-scheme:dark}
+option{background:#5c1428;color:#fbf1ec}
+::placeholder{color:#ffffff73}
+nav.s{background:#5c1428ed;box-shadow:0 1px 0 #ffffff1f}
+.logo{color:var(--gold2)}
+.burger{background:#ffffff14;border-color:#ffffff40;color:#fff}
+.solid{background:var(--gold);color:#2a1606}.solid:hover{background:var(--gold2);box-shadow:0 14px 30px -14px #000}
+.ghost:hover{color:#2a1606}
+.ticker{background:#3a0b18;color:#f8e9e2}
+.prog::before{background:#ffffff0d}
+.prog:hover .go{color:#2a1606}
+.band{background:#470f20}
+.studio{background:var(--blush)}.studio .kick{color:var(--gold2)}
+.chip{border-color:#ffffff40;color:var(--ink)}.chip:hover{border-color:var(--gold)}.chip.on{color:#2a1606}
+.cost{background:#5c1428}
+.boutique{background:#5c1428;border:1px solid #ffffff1f}
+.socials a:hover{color:#2a1606}
+.mapph{background:repeating-linear-gradient(35deg,transparent 0 22px,#ffffff10 22px 23px),#470f20}
+.map{background:#470f20}
+form{background:#470f20;box-shadow:0 40px 80px -50px #000}
+input:focus,select:focus,textarea:focus{background:#3a0b18;box-shadow:0 0 0 4px #f0c46a26}
+.err{color:#ffb4ab}.bad input,.bad select{border-color:#ffb4ab}
+#ok{background:#13311f;border-color:#1f9d5588;color:#fff}
+.x{color:#5c1428}
+.quotes{background:#470f20}.q blockquote{color:var(--ink)}
+.dots button::before{background:#ffffff40}
+.note{color:#d6b5ae}
+.ach div{border-top-color:var(--gold)}
+footer{background:#2e0912}
+/* ===== Compact phones ===== */
+@media(max-width:700px){
+ section{padding:52px 0}
+ h2{font-size:2.15rem;margin:8px 0 10px}
+ .head{margin-bottom:26px;gap:8px}
+ .lead{font-size:.95rem}
+ .prog{grid-template-columns:64px minmax(0,1fr) 40px;gap:4px 14px;padding:16px 0}
+ .prog .th{height:84px}
+ .prog h3{font-size:1.45rem}
+ .prog .tg{margin-top:2px}
+ .prog p{font-size:.86rem;line-height:1.55}
+ .prog .go{width:40px;height:40px}
+ .why div{display:grid;grid-template-columns:30px minmax(0,1fr);column-gap:14px;padding:16px 0}
+ .why svg{width:28px;height:28px;margin:4px 0 0;grid-row:span 2}
+ .why h3{font-size:1.3rem;margin-bottom:2px}
+ .why p{font-size:.86rem;line-height:1.55}
+ .band .deco{width:300px;right:-90px;top:-60px}
+ .ticks li{padding:10px 0;font-size:.9rem}
+ .facts{gap:26px;margin-top:24px}.facts b{font-size:2.1rem}
+ .ach div{padding:20px 0}.ach h3{font-size:1.5rem;margin:10px 0 6px}
+ .quotes{margin-top:40px;padding:32px 18px}
+ .cgrid{gap:16px}.boutique{margin-top:32px}
+}
 .fab{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom));z-index:60;width:58px;height:58px;border-radius:50%;background:var(--wa);display:grid;place-items:center;box-shadow:0 14px 30px -8px #1f9d55aa;transition:transform .25s}
 .fab:hover{transform:scale(1.07)}.fab svg{width:28px;height:28px;color:#fff}
 
@@ -336,17 +390,15 @@ nav:not(.s) .jn{background:var(--gold);color:#2a1606}
  </div>
 </div></header>
 
-<div class="ticker" aria-hidden="true"><div id="ticker"></div></div>
 
-<section class="strip"><div class="w">
- <div class="intro rev"><div><div class="kick"><svg><use href="#lotus"/></svg>Life at RDA</div><h2 style="margin-bottom:0">Find your <em>rhythm</em></h2></div><a class="btn ghost" href="#gallery">View the gallery <svg><use href="#iArrow"/></svg></a></div>
- <div class="arches" id="heroArches">
-  <svg class="ribbon" viewBox="0 0 1200 520" preserveAspectRatio="none" aria-hidden="true">
-   <path d="M-20 420C180 300 260 120 420 160s120 260 300 250 220-330 440-310" stroke="#d99a2b" stroke-width="2.4"/>
-   <path d="M-20 460C200 380 300 200 460 230s140 220 300 200 240-300 400-250" stroke="#ffffff" stroke-opacity=".75" stroke-width="1.4"/>
-  </svg>
- </div>
+
+
+<section id="programs"><div class="w">
+ <div class="head rev"><div><div class="kick"><svg><use href="#lotus"/></svg>What We Offer</div><h2>Explore our <em>programs</em></h2></div><p class="lead">Different passions. One destination. Endless possibilities.</p></div>
+ <div class="plist" id="plist"></div>
 </div></section>
+
+<div class="ticker" aria-hidden="true"><div id="ticker"></div></div>
 
 <section id="about"><div class="w about">
  <div class="aframe rev"><div class="arch" id="aboutArch"></div><div class="seal"><div><b>6</b>programs,<br>one roof</div></div></div>
@@ -360,10 +412,7 @@ nav:not(.s) .jn{background:var(--gold);color:#2a1606}
  </div>
 </div></section>
 
-<section id="programs" style="padding-top:0"><div class="w">
- <div class="head rev"><div><div class="kick"><svg><use href="#lotus"/></svg>What We Offer</div><h2>Explore our <em>programs</em></h2></div><p class="lead">Different passions. One destination. Endless possibilities.</p></div>
- <div class="plist" id="plist"></div>
-</div></section>
+
 
 <section class="band"><svg class="deco" aria-hidden="true"><use href="#lotus"/></svg><div class="w">
  <div class="head rev"><div><div class="kick"><svg><use href="#lotus"/></svg>Why RDA</div><h2>Why families <em>choose RDA</em></h2></div><p class="lead">One welcoming home for dance, fitness, martial arts, learning and performance.</p></div>
@@ -380,7 +429,7 @@ nav:not(.s) .jn{background:var(--gold);color:#2a1606}
  <div class="head rev"><div><div class="kick"><svg><use href="#lotus"/></svg>Costume Boutique</div><h2>RDA <em>Costume Studio</em></h2></div><p class="lead">Every performance deserves the perfect look. Dance costumes, traditional outfits and accessories — available for rental.</p></div>
  <div class="chips" id="cchips" role="toolbar" aria-label="Filter costumes"></div>
  <div class="cgrid" id="cgrid"></div>
- <p class="note" style="color:#7a5a5a">Costume listings and photos are samples — replace with RDA’s real collection.</p>
+ <p class="note">Costume listings and photos are samples — replace with RDA’s real collection.</p>
  <div class="boutique"><p>Find the perfect outfit for your next performance.</p><a class="btn goldb" id="rentAll" target="_blank" rel="noopener"><svg><use href="#iWa"/></svg>Enquire About Costume Rentals</a></div>
 </div></section>
 
@@ -478,7 +527,7 @@ const HERO=[                                     // the four arches in the hero
 const ABOUT_IMG=P(34717625,1000);
 const HIGHLIGHTS=["Professional training","Experienced instructors","Friendly environment","Performance opportunities","All age groups","Confidence & discipline"];
 const PROGRAMS=[
- {n:"Kids Bollywood Dance",ic:"iDance",f:0,tag:"Kids",img:P(30481581,900),d:"Introduce your little stars to the exciting world of Bollywood dance. Our classes combine fun choreography, rhythm, coordination and confidence-building activities.",h:["Bollywood choreography","Rhythm and coordination","Stage performance opportunities","Confidence development"]},
+ {n:"Kids Bollywood Dance",ic:"iDance",f:0,tag:"Kids",img:P(8819342,900),d:"Introduce your little stars to the exciting world of Bollywood dance. Our classes combine fun choreography, rhythm, coordination and confidence-building activities.",h:["Bollywood choreography","Rhythm and coordination","Stage performance opportunities","Confidence development"]},
  {n:"Hip-Hop Dance",ic:"iHip",f:3,tag:"Kids · Teens · Adults",img:P(8927329,900),d:"Discover the power of movement through hip-hop. Learn exciting choreography, develop freestyle skills and express your personality through dance.",h:["Hip-hop fundamentals","Freestyle movement","Musicality","Performance skills"]},
  {n:"Zumba Fitness",ic:"iZumba",f:2,tag:"Fitness",img:P(8957662,900),d:"Make fitness exciting with music, movement and energy. Our Zumba sessions combine dance-inspired workouts with an enjoyable group fitness experience.",h:["Full-body movement","Dance fitness routines","Group workout sessions","Fun and energetic environment"]},
  {n:"Karate Classes",ic:"iKarate",f:1,tag:"Martial Arts",img:P(7045594,900),d:"Build strength, discipline, confidence and self-control through structured karate training.",h:["Basic martial arts techniques","Discipline and respect","Physical fitness","Confidence and coordination"]},
@@ -511,7 +560,7 @@ const COSTUMES=[
 ];
 const GAL_CATS=["All","Kids Dance","Bollywood","Zumba","Events","Performances"];
 const GALLERY=[
- {cat:"Kids Dance",cap:"Energy in every class",h:300,img:P(7337604,900)},{cat:"Bollywood",cap:"Festive celebrations",h:400,img:P(8819342,900)},
+ {cat:"Kids Dance",cap:"Energy in every class",h:300,img:P(7337604,900)},{cat:"Bollywood",cap:"Festive celebrations",h:400,img:P(40414008,900)},
  {cat:"Zumba",cap:"Zumba session",h:280,img:P(13409546,900)},{cat:"Performances",cap:"Classical on stage",h:430,img:P(34717652,900)},
  {cat:"Events",cap:"Celebration night",h:300,img:P(8819341,900)},{cat:"Kids Dance",cap:"Young performers",h:380,img:P(30481580,900)},
  {cat:"Performances",cap:"Hip-hop battle",h:300,img:P(15556644,900)},{cat:"Bollywood",cap:"Bollywood colours",h:360,img:P(30365643,900)},
@@ -535,7 +584,6 @@ const art=(img,alt,f,ic)=>`<div class="fill f${f%5}"><div class="motif"></div>${
 const arrow=`<svg><use href="#iArrow"/></svg>`;
 
 // hero arches
-$("#heroArches").insertAdjacentHTML("afterbegin",HERO.map(a=>`<figure class="arch" style="margin:0">${art(a.img,a.cap,a.f,a.ic)}<figcaption class="cap">${esc(a.cap)}<small>${esc(a.sub)}</small></figcaption></figure>`).join(""));
 $("#aboutArch").innerHTML=art(ABOUT_IMG,"RDA students",1,"iDance");
 $("#ticks").innerHTML=HIGHLIGHTS.map(h=>`<li><svg><use href="#iCheck"/></svg>${esc(h)}</li>`).join("");
 
