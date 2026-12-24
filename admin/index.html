@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>RDA Admin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--m:#5c1428;--m2:#3a0b18;--gold:#d99a2b;--gold2:#f0c46a;--cream:#f7efe6;--card:#fff;--ink:#2a1018;--mut:#6e5a5e;--line:#e8dcd2;--ok:#1f9d55;--bad:#b3261e;color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--cream);color:var(--ink);font:15px/1.5 Manrope,system-ui,sans-serif}
+h1,h2,h3{margin:0;font-family:'Cormorant Garamond',Georgia,serif;font-weight:600}
+button,input,select,textarea{font:inherit}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border-radius:99px;border:1px solid transparent;cursor:pointer;font-weight:600;font-size:.88rem;white-space:nowrap;transition:.2s;background:#fff;color:var(--m);border-color:var(--line)}
+.btn:hover{border-color:var(--m)}
+.btn.pri{background:var(--gold);color:#2a1606;border-color:var(--gold)}.btn.pri:hover{background:var(--gold2)}
+.btn.pri:disabled{opacity:.45;cursor:default}
+.btn.dk{background:var(--m);color:#fff;border-color:var(--m)}
+.btn.sm{min-height:36px;padding:0 12px;font-size:.8rem}
+.btn.del{color:var(--bad)}.btn.del:hover{border-color:var(--bad)}
+.icon{width:36px;height:36px;padding:0;border-radius:50%}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+/* login */
+.login{min-height:100svh;display:grid;place-items:center;padding:20px;background:radial-gradient(circle at 30% 20%,#8a2a43,transparent 60%),var(--m2)}
+.login form{width:min(400px,100%);background:#fff;border-radius:24px;padding:32px;display:grid;gap:16px;box-shadow:0 30px 60px -20px #000a}
+.login h1{font-size:2.2rem;color:var(--m)}.login p{margin:0;color:var(--mut)}
+/* app */
+header{position:sticky;top:0;z-index:20;background:var(--m);color:#fff;padding:calc(10px + env(safe-area-inset-top)) max(4vw,14px) 10px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header h1{font-size:1.6rem;color:var(--gold2);margin-right:auto}
+header .st{font-size:.8rem;color:#f1d9d2}
+header .btn:not(.pri){background:#ffffff14;color:#fff;border-color:#ffffff33}
+nav.tabs{position:sticky;top:64px;z-index:19;background:var(--cream);border-bottom:1px solid var(--line);display:flex;gap:4px;overflow-x:auto;padding:8px max(4vw,14px);scrollbar-width:none}
+nav.tabs button{flex:none;min-height:40px;padding:0 16px;border-radius:99px;border:0;background:none;color:var(--mut);font-weight:600;cursor:pointer}
+nav.tabs button.on{background:var(--m);color:#fff}
+main{max-width:1100px;margin:0 auto;padding:22px max(4vw,14px) 120px}
+.intro{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px;margin-bottom:18px}
+.intro h2{font-size:2rem;color:var(--m)}.intro p{margin:4px 0 0;color:var(--mut);max-width:640px}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;display:grid;gap:12px;align-content:start}
+.card .top{display:flex;align-items:center;gap:6px}
+.card .top b{margin-right:auto;font-size:.95rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+label{display:grid;gap:5px;font-size:.78rem;font-weight:700;color:var(--mut)}
+label small{font-weight:500}
+input,select,textarea{width:100%;min-height:44px;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:#fffdfb;color:var(--ink);font-size:16px}
+textarea{min-height:90px;resize:vertical;line-height:1.5}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--m);box-shadow:0 0 0 3px #5c142818}
+.img{display:grid;grid-template-columns:96px 1fr;gap:12px;align-items:center}
+.img .pv{width:96px;height:96px;border-radius:14px;background:#f1e6de center/cover no-repeat;border:1px solid var(--line);display:grid;place-items:center;color:var(--mut);font-size:.7rem;text-align:center;overflow:hidden}
+.img .pv img{width:100%;height:100%;object-fit:cover}
+.img .acts{display:flex;flex-wrap:wrap;gap:6px}
+.busy{opacity:.55;pointer-events:none}
+.gal{grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr))}
+.gal .img{grid-template-columns:1fr}.gal .img .pv{width:100%;height:170px}
+.field{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px;display:grid;gap:6px}
+.field .row{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.field .row span{font-size:.78rem;font-weight:700;color:var(--mut)}
+.field.changed{border-color:var(--gold)}
+.group{margin:22px 0 10px;font-size:1.3rem;color:var(--m)}
+.tgrid{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(min(100%,420px),1fr))}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:16px;padding:14px;border-radius:16px;background:#fff;border:1px dashed var(--gold)}
+.bar label{display:flex;align-items:center;gap:8px}
+.bar select{width:auto;min-height:40px}
+.empty{color:var(--mut);padding:30px;text-align:center;border:1px dashed var(--line);border-radius:18px}
+#toast{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));translate:-50% 0;z-index:50;background:var(--ink);color:#fff;padding:12px 18px;border-radius:14px;font-weight:600;box-shadow:0 14px 30px -10px #0008;opacity:0;pointer-events:none;transition:.3s;max-width:92vw}
+#toast.on{opacity:1}#toast.bad{background:var(--bad)}#toast.ok{background:var(--ok)}
+.help{font-size:.82rem;color:var(--mut);margin:0}
+.add{border:2px dashed var(--line);background:none;border-radius:18px;min-height:120px;color:var(--m);font-weight:700;cursor:pointer}
+.add:hover{border-color:var(--gold);background:#fff}
+[hidden]{display:none!important}
+nav.tabs{top:var(--hh,64px)}
+@media(max-width:600px){header{gap:8px}header h1{font-size:1.35rem}header .st{display:none}header .btn.sm{min-height:34px;padding:0 10px;font-size:.75rem}
+ #save{position:fixed;left:14px;right:14px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:30;min-height:52px;font-size:1rem;box-shadow:0 10px 30px -8px #0006}
+ #save:disabled{opacity:1;background:#e9dccf;border-color:#e9dccf;color:#8a7a7e}
+ #toast{bottom:calc(76px + env(safe-area-inset-bottom))}.intro h2{font-size:1.6rem}}
+</style>
+</head>
+<body>
+
+<section class="login" id="login">
+ <form id="lform">
+  <h1>RDA Admin</h1>
+  <p>Sign in to edit the website.</p>
+  <label>Password<input type="password" id="pw" autocomplete="current-password" required></label>
+  <button class="btn dk" type="submit">Sign in</button>
+  <p class="help" id="lerr" role="alert"></p>
+ </form>
+</section>
+
+<div id="app" hidden>
+ <header>
+  <h1>RDA Admin</h1>
+  <span class="st" id="st">All changes saved</span>
+  <a class="btn sm" href="/" target="_blank" rel="noopener">View site ↗</a>
+  <button class="btn sm" id="logout" type="button">Sign out</button>
+  <button class="btn pri" id="save" type="button" disabled>All changes saved</button>
+ </header>
+ <nav class="tabs" id="tabs"></nav>
+ <main id="main"></main>
+</div>
+<div id="toast" role="status"></div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let KEY=sessionStorage.getItem("rdaKey")||"";
+let C=null,DEF=null,TEXTS=[],dirty=false,tab="text";
+const pendingDelete=new Set();
+
+const toast=(m,k="")=>{const t=$("#toast");t.textContent=m;t.className="on "+k;clearTimeout(t._t);t._t=setTimeout(()=>t.className="",k==="bad"?6000:2800)};
+async function api(path,opts={}){const r=await fetch(path,{...opts,headers:{"Content-Type":"application/json","x-admin-key":KEY,...(opts.headers||{})}});
+ let j=null;try{j=await r.json()}catch(_){}
+ if(!r.ok)throw new Error(j?.error||`Request failed (${r.status})`);return j}
+const setDirty=v=>{dirty=v;$("#save").disabled=!v;$("#st").textContent=v?"Unsaved changes":"All changes saved";$("#save").textContent=v?"Save changes":"All changes saved"};
+new ResizeObserver(()=>document.documentElement.style.setProperty("--hh",document.querySelector("header").offsetHeight+"px")).observe(document.querySelector("header"));
+addEventListener("beforeunload",e=>{if(dirty){e.preventDefault();e.returnValue=""}});
+
+// ---------- login ----------
+$("#lform").addEventListener("submit",async e=>{e.preventDefault();KEY=$("#pw").value;$("#lerr").textContent="";
+ try{await api("/api/login",{method:"POST",body:"{}"});sessionStorage.setItem("rdaKey",KEY);start()}catch(err){$("#lerr").textContent=err.message}});
+$("#logout").addEventListener("click",()=>{if(dirty&&!confirmLeave())return;sessionStorage.removeItem("rdaKey");location.reload()});
+let leaveAsked=false;const confirmLeave=()=>{leaveAsked=true;return window.confirm?window.confirm("You have unsaved changes. Leave anyway?"):true};
+
+// ---------- load ----------
+async function start(){
+ $("#login").hidden=true;$("#app").hidden=false;
+ try{
+  const html=await (await fetch("/",{cache:"no-store"})).text();
+  const doc=new DOMParser().parseFromString(html,"text/html");
+  DEF=JSON.parse(doc.getElementById("defaults").textContent);
+  const seen=new Set();TEXTS=[...doc.querySelectorAll("[data-t]")].map(el=>({k:el.dataset.t,label:el.dataset.label||el.dataset.t,d:el.textContent})).filter(t=>!seen.has(t.k)&&seen.add(t.k));
+  let saved=null;const r=await fetch("/api/content",{cache:"no-store"});if(r.status===200)saved=await r.json();
+  C=structuredClone(DEF);if(saved)for(const k of Object.keys(saved)){if(saved[k]==null)continue;C[k]=(k==="text"||k==="settings")?{...DEF[k],...saved[k]}:saved[k]}
+  C.text=C.text||{};C.settings=C.settings||{};
+  drawTabs();draw();
+ }catch(err){toast("Could not load content: "+err.message,"bad")}
+}
+if(KEY)api("/api/login",{method:"POST",body:"{}"}).then(start).catch(()=>{sessionStorage.removeItem("rdaKey");KEY=""});
+
+// ---------- save ----------
+$("#save").addEventListener("click",async()=>{const b=$("#save");b.disabled=true;b.textContent="Saving…";
+ try{const r=await api("/api/content",{method:"POST",body:JSON.stringify(C)});
+  if(pendingDelete.size){const list=[...pendingDelete];pendingDelete.clear();api("/api/delete",{method:"POST",body:JSON.stringify({pathnames:list})}).catch(()=>{})}
+  setDirty(false);toast("Saved — the website is updated","ok")}
+ catch(err){setDirty(true);toast("Save failed: "+err.message,"bad")}
+ finally{b.textContent=dirty?"Save changes":"All changes saved"}});
+
+// ---------- images ----------
+const blobPath=u=>{const m=/^\/api\/img\?p=([^&]+)/.exec(u||"");return m?decodeURIComponent(m[1]):null};
+const forget=u=>{const p=blobPath(u);if(p)pendingDelete.add(p)};
+async function compress(file,max=1800){
+ let bmp;try{bmp=await createImageBitmap(file,{imageOrientation:"from-image"})}catch(_){bmp=await new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=rej;i.src=URL.createObjectURL(file)})}
+ const w=bmp.width,h=bmp.height,s=Math.min(1,max/Math.max(w,h));const c=document.createElement("canvas");c.width=Math.round(w*s);c.height=Math.round(h*s);
+ const x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);x.drawImage(bmp,0,0,c.width,c.height);
+ let q=.85,blob;do{blob=await new Promise(r=>c.toBlob(r,"image/jpeg",q));q-=.1}while(blob.size>3.2e6&&q>.4);
+ const b64=await new Promise(r=>{const fr=new FileReader();fr.onload=()=>r(String(fr.result).split(",")[1]);fr.readAsDataURL(blob)});
+ return {data:b64,type:"image/jpeg"}}
+async function upload(file){if(!/^image\//.test(file.type))throw new Error(file.name+" is not an image");
+ const {data,type}=await compress(file);const r=await api("/api/upload",{method:"POST",body:JSON.stringify({name:file.name,type,data})});return r.url}
+const pick=(multiple=false)=>new Promise(res=>{const i=document.createElement("input");i.type="file";i.accept="image/*";i.multiple=multiple;i.onchange=()=>res([...i.files]);i.click()});
+
+// ---------- schemas ----------
+const ICONS=[["iDance","Dancer"],["iHip","Headphones"],["iZumba","Heart"],["iKarate","Belt"],["iBook","Book"],["iDress","Dress"]];
+const WHYI=[["teacher","Teacher"],["home","Home"],["people","People"],["stage","Stage"],["star","Star"],["flame","Flame"]];
+const cats=k=>String(C.settings[k]||"").split(",").map(s=>s.trim()).filter(Boolean);
+const S={
+ programs:{title:"Programs",help:"The program list near the top of the site. Click a program on the site to see its details.",name:p=>p.name,
+  fields:[{k:"img",label:"Photo",t:"img"},{k:"name",label:"Program name"},{k:"tag",label:"Age group / label"},{k:"desc",label:"Description",t:"area"},{k:"highlights",label:"Highlights (one per line)",t:"lines"},{k:"icon",label:"Icon (shown if no photo)",t:"sel",o:()=>ICONS},{k:"link",label:"When clicked",t:"sel",o:()=>[["","Show program details"],["#studio","Scroll to Costume Studio"]]}],
+  blank:()=>({name:"New program",tag:"",desc:"",highlights:[],img:"",icon:"iDance"})},
+ instructors:{title:"Trainers",help:"Add, edit or remove trainers. Upload a portrait photo (it is cropped to an arch shape).",name:t=>t.name,
+  fields:[{k:"img",label:"Photo",t:"img"},{k:"name",label:"Name"},{k:"specialty",label:"Specialty"},{k:"bio",label:"Short bio",t:"area"}],
+  blank:()=>({name:"New trainer",specialty:"",bio:"",img:""})},
+ gallery:{title:"Gallery",help:"The first 3 photos show on the home page; the rest appear under “View more photos”. Use the arrows to change the order.",name:g=>g.cap||g.cat||"Photo",grid:"gal",
+  fields:[{k:"img",label:"Photo",t:"img"},{k:"cap",label:"Caption"},{k:"cat",label:"Category",t:"sel",o:()=>cats("galleryCategories").map(c=>[c,c])}],
+  blank:()=>({cat:cats("galleryCategories")[0]||"",cap:"",img:""})},
+ costumes:{title:"Costume Studio",help:"Costumes appear in the sideways-scrolling row. Each Enquire button opens WhatsApp with the costume name.",name:c=>c.name,
+  fields:[{k:"img",label:"Photo",t:"img"},{k:"name",label:"Costume name"},{k:"cat",label:"Category",t:"sel",o:()=>cats("costumeCategories").map(c=>[c,c])},{k:"sizes",label:"Sizes"},{k:"rent",label:"Rental info / price"}],
+  blank:()=>({name:"New costume",cat:cats("costumeCategories")[0]||"",sizes:"",rent:"On enquiry",img:""})},
+ why:{title:"Why RDA",help:"The reasons listed in the cream “Why families choose RDA” section.",name:w=>w.title,
+  fields:[{k:"title",label:"Title"},{k:"desc",label:"Description",t:"area"},{k:"icon",label:"Icon",t:"sel",o:()=>WHYI}],
+  blank:()=>({title:"New reason",desc:"",icon:"star"})},
+ testimonials:{title:"Reviews",help:"Reviews rotate automatically on the site. Remove all of them to hide the section.",name:t=>t.name,
+  fields:[{k:"quote",label:"Review",t:"area"},{k:"name",label:"Name"},{k:"role",label:"Who they are (e.g. Parent)"}],
+  blank:()=>({quote:"",name:"",role:"Parent"})}
+};
+const TABS=[["text","Website text"],["programs","Programs"],["instructors","Trainers"],["gallery","Gallery"],["costumes","Costumes"],["why","Why RDA"],["testimonials","Reviews"],["settings","Contact & media"]];
+function drawTabs(){$("#tabs").innerHTML=TABS.map(([k,l])=>`<button type="button" data-tab="${k}" class="${k===tab?"on":""}">${l}</button>`).join("")}
+$("#tabs").addEventListener("click",e=>{const b=e.target.closest("[data-tab]");if(!b)return;tab=b.dataset.tab;drawTabs();draw();scrollTo(0,0)});
+
+// ---------- field rendering ----------
+function fieldHTML(f,v,path){
+ const id=`f_${path.replace(/\W/g,"_")}`;
+ if(f.t==="img")return `<div class="img" data-path="${path}"><div class="pv">${v?`<img src="${esc(v)}" alt="" onerror="this.replaceWith(document.createTextNode('Image unavailable'))">`:"No photo"}</div><div><b style="font-size:.78rem;color:var(--mut)">${esc(f.label)}</b><div class="acts" style="margin-top:6px"><button class="btn sm" type="button" data-act="up">${v?"Replace photo":"Upload photo"}</button>${v?`<button class="btn sm del" type="button" data-act="rm">Remove photo</button>`:""}</div></div></div>`;
+ if(f.t==="area")return `<label for="${id}">${esc(f.label)}<textarea id="${id}" data-path="${path}">${esc(v)}</textarea></label>`;
+ if(f.t==="lines")return `<label for="${id}">${esc(f.label)}<textarea id="${id}" data-path="${path}" data-lines>${esc((v||[]).join("\n"))}</textarea></label>`;
+ if(f.t==="sel"){const o=f.o();const has=o.some(([val])=>val===(v??""));return `<label for="${id}">${esc(f.label)}<select id="${id}" data-path="${path}">${(has?o:[[v??"",v||"—"],...o]).map(([val,l])=>`<option value="${esc(val)}"${val===(v??"")?" selected":""}>${esc(l)}</option>`).join("")}</select></label>`}
+ return `<label for="${id}">${esc(f.label)}${f.hint?` <small>${esc(f.hint)}</small>`:""}<input id="${id}" data-path="${path}" value="${esc(v)}"${f.ph?` placeholder="${esc(f.ph)}"`:""}></label>`;
+}
+const getP=p=>p.split(".").reduce((o,k)=>o?.[k],C);
+const setP=(p,v)=>{const ks=p.split(".");const last=ks.pop();const o=ks.reduce((o,k)=>o[k],C);o[last]=v};
+
+function drawList(key){
+ const s=S[key],arr=C[key]=C[key]||[];
+ const bulk=key==="gallery"?`<div class="bar"><button class="btn pri" type="button" id="bulk">+ Upload photos</button><label>Category for new photos <select id="bulkcat">${cats("galleryCategories").map(c=>`<option>${esc(c)}</option>`).join("")}</select></label><span class="help">You can select many photos at once.</span></div>`:"";
+ const catBar=key==="gallery"?catField("galleryCategories","Gallery categories (comma separated)"):key==="costumes"?catField("costumeCategories","Costume categories (comma separated)"):"";
+ $("#main").innerHTML=`<div class="intro"><div><h2>${s.title}</h2><p>${s.help}</p></div></div>${catBar}${bulk}
+ <div class="grid ${s.grid||""}">${arr.map((it,i)=>`<div class="card" data-i="${i}"><div class="top"><b>${esc(s.name(it)||"Untitled")}</b><button class="btn sm icon" type="button" data-act="mvup" aria-label="Move earlier" ${i?"":"disabled"}>↑</button><button class="btn sm icon" type="button" data-act="mvdn" aria-label="Move later" ${i<arr.length-1?"":"disabled"}>↓</button><button class="btn sm icon del" type="button" data-act="del" aria-label="Delete">✕</button></div>${s.fields.map(f=>fieldHTML(f,it[f.k],`${key}.${i}.${f.k}`)).join("")}</div>`).join("")}
+ <button class="add" type="button" data-act="add">+ Add ${s.title==="Gallery"?"photo":s.title==="Reviews"?"review":s.title==="Trainers"?"trainer":s.title==="Why RDA"?"reason":s.title==="Costume Studio"?"costume":"program"}</button></div>`;
+}
+const catField=(k,l)=>`<div class="field" style="margin-bottom:14px"><div class="row"><span>${l}</span></div><input data-path="settings.${k}" data-redraw value="${esc(C.settings[k])}"></div>`;
+
+function drawText(){
+ const groups={};TEXTS.forEach(t=>{const g=t.label.split(" – ")[0];(groups[g]=groups[g]||[]).push(t)});
+ $("#main").innerHTML=`<div class="intro"><div><h2>Website text</h2><p>Edit any heading or paragraph. Leave a box empty to go back to the original text.</p></div></div>`+
+ Object.entries(groups).map(([g,ts])=>`<h3 class="group">${esc(g)}</h3><div class="tgrid">${ts.map(t=>{const v=C.text[t.k]??"";const long=t.d.length>70||t.d.includes("\n");
+  return `<div class="field${v?" changed":""}" data-k="${esc(t.k)}"><div class="row"><span>${esc(t.label.split(" – ")[1]||t.label)}</span>${v?`<button class="btn sm" type="button" data-act="reset">Reset</button>`:""}</div>${long?`<textarea data-text="${esc(t.k)}" placeholder="${esc(t.d)}">${esc(v)}</textarea>`:`<input data-text="${esc(t.k)}" placeholder="${esc(t.d)}" value="${esc(v)}">`}</div>`}).join("")}</div>`).join("")+
+ `<h3 class="group">About – highlights</h3><div class="field"><div class="row"><span>Ticked list in the About section (one per line)</span></div><textarea data-path="highlights" data-lines>${esc((C.highlights||[]).join("\n"))}</textarea></div>`;
+}
+
+function drawSettings(){
+ const F=(k,label,ph,hint)=>fieldHTML({k,label,ph,hint},C.settings[k],`settings.${k}`);
+ const I=(k,label)=>`<div class="card">${fieldHTML({k,label,t:"img"},C.settings[k],`settings.${k}`)}</div>`;
+ $("#main").innerHTML=`<div class="intro"><div><h2>Contact & media</h2><p>Phone numbers, WhatsApp, social links, map and the main photos and videos.</p></div></div>
+ <h3 class="group">Phone & WhatsApp</h3><div class="grid"><div class="card">${F("phone1","Phone 1 (as shown)","+965 5066 4046")}${F("whatsapp1","WhatsApp 1 (number with country code)","96550664046","— all enquiries go here")}</div><div class="card">${F("phone2","Phone 2 (as shown)","+965 9099 7081")}${F("whatsapp2","WhatsApp 2 (number with country code)","96590997081")}</div></div>
+ <h3 class="group">Social & map</h3><div class="grid"><div class="card">${F("instagram","Instagram link","https://instagram.com/…")}${F("facebook","Facebook link","https://facebook.com/…")}</div><div class="card">${F("mapEmbed","Google Maps embed link","https://www.google.com/maps/embed?…")}<p class="help">In Google Maps: Share → Embed a map → copy only the link inside src="…".</p></div></div>
+ <h3 class="group">Photos</h3><div class="grid">${I("aboutImage","About section photo")}${I("ctaImage","“Ready to begin” banner photo")}${I("heroPosterDesktop","Hero still (computer)")}${I("heroPosterMobile","Hero still (phone)")}</div>
+ <h3 class="group">Hero videos</h3><div class="grid"><div class="card">${F("heroVideoDesktop","Video link for computers (landscape .mp4)")}${F("heroVideoMobile","Video link for phones (vertical .mp4)")}<p class="help">Paste a direct link to an .mp4 file. Keep videos short (10–20 s) and under ~15 MB so the page loads fast.</p></div></div>`;
+}
+function draw(){if(tab==="text")drawText();else if(tab==="settings")drawSettings();else drawList(tab)}
+
+// ---------- events ----------
+const main=$("#main");
+main.addEventListener("input",e=>{const el=e.target;
+ if(el.dataset.text!==undefined){const k=el.dataset.text,v=el.value;if(v.trim())C.text[k]=v;else delete C.text[k];el.closest(".field").classList.toggle("changed",!!v.trim());setDirty(true);return}
+ if(el.dataset.path){let v=el.value;if(el.dataset.lines!==undefined)v=v.split("\n").map(s=>s.trim()).filter(Boolean);setP(el.dataset.path,v);setDirty(true);
+  const card=el.closest(".card");if(card&&S[tab]){const it=C[tab][+card.dataset.i];card.querySelector(".top b").textContent=S[tab].name(it)||"Untitled"}}});
+main.addEventListener("change",e=>{if(e.target.dataset.redraw!==undefined)draw()});
+main.addEventListener("click",async e=>{const b=e.target.closest("[data-act]");if(!b){if(e.target.id==="bulk")bulkUpload();return}
+ const act=b.dataset.act;
+ if(act==="reset"){const k=b.closest(".field").dataset.k;delete C.text[k];setDirty(true);draw();return}
+ if(act==="up"||act==="rm"){const box=b.closest(".img"),path=box.dataset.path,old=getP(path);
+  if(act==="rm"){forget(old);setP(path,"");setDirty(true);draw();return}
+  const [f]=await pick();if(!f)return;box.classList.add("busy");b.textContent="Uploading…";
+  try{const url=await upload(f);forget(old);setP(path,url);setDirty(true);draw();toast("Photo uploaded — remember to Save","ok")}
+  catch(err){box.classList.remove("busy");b.textContent="Upload photo";toast("Upload failed: "+err.message,"bad")}return}
+ const arr=C[tab];
+ if(act==="add"){arr.push(S[tab].blank());setDirty(true);draw();main.querySelector(".card:last-of-type")?.scrollIntoView({behavior:"smooth",block:"center"});return}
+ const i=+b.closest(".card").dataset.i;
+ if(act==="del"){const it=arr[i];S[tab].fields.filter(f=>f.t==="img").forEach(f=>forget(it[f.k]));arr.splice(i,1);setDirty(true);draw();toast("Deleted — Save to apply");return}
+ if(act==="mvup"&&i>0){[arr[i-1],arr[i]]=[arr[i],arr[i-1]];setDirty(true);draw()}
+ if(act==="mvdn"&&i<arr.length-1){[arr[i+1],arr[i]]=[arr[i],arr[i+1]];setDirty(true);draw()}
+});
+async function bulkUpload(){const files=await pick(true);if(!files.length)return;const cat=$("#bulkcat")?.value||"";let n=0;
+ const bar=$("#bulk");bar.disabled=true;
+ for(const f of files){bar.textContent=`Uploading ${++n} of ${files.length}…`;
+  try{const url=await upload(f);C.gallery.push({cat,cap:"",img:url});setDirty(true)}catch(err){toast(`${f.name}: ${err.message}`,"bad")}}
+ draw();toast(`${n} photo${n>1?"s":""} added — remember to Save`,"ok")}
+}
+</script>
+</body>
+</html>

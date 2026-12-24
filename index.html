@@ -338,6 +338,55 @@ footer{background:#2e0912}
  .quotes{margin-top:40px;padding:32px 18px}
  .cgrid{gap:16px}.boutique{margin-top:32px}
 }
+
+/* ===== v4: gold titles, cream "why", trial button, costume scroller, gallery preview ===== */
+[data-t]{white-space:pre-line}
+h2,h2 em{color:var(--gold2)}h2 em{color:#f6d58c}
+.band{background:#f7efe6;color:#2a1018}
+.band .kick{color:#94640a}.band h2{color:#a8740f}.band h2 em{color:#b8801a}
+.band .lead{color:#6a4b4f}.band .deco{color:#5c1428;opacity:.06}
+.why{border-top-color:#2a10181f}.why div{border-bottom-color:#2a10181f}
+.why svg{color:#b8801a}.why h3{color:#5c1428}.why p{color:#5e4a4d}
+.trial{background:var(--gold);color:#2a1606;animation:blink 1.3s ease-in-out infinite}
+.trial:hover{background:var(--gold2);animation-play-state:paused}
+@keyframes blink{0%,100%{box-shadow:0 0 0 0 #f0c46ae6;filter:brightness(1)}50%{box-shadow:0 0 0 12px #f0c46a00;filter:brightness(1.18)}}
+nav .ntrial{min-height:44px;padding:0 20px;font-size:.84rem}
+nav .ntrial .sm{display:none}
+@media(max-width:1060px){nav .w{gap:12px}nav .ntrial{margin-left:auto}}
+@media(max-width:560px){nav .ntrial{padding:0 14px;min-height:40px;font-size:.78rem}nav .ntrial .lg{display:none}nav .ntrial .sm{display:inline}.logo span{display:none}}
+.cbar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px;margin-bottom:24px}
+.cbar .chips{margin:0}
+.cnav{display:flex;gap:10px}
+.cnav button{width:48px;height:48px;border-radius:50%;border:1px solid #ffffff40;background:none;color:var(--ink);cursor:pointer;display:grid;place-items:center;transition:.25s}
+.cnav button:hover{background:var(--gold);border-color:var(--gold);color:#2a1606}.cnav svg{width:20px;height:20px}
+.cscroll{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:6px 2px 14px;overscroll-behavior-x:contain}
+.cscroll::-webkit-scrollbar{display:none}
+.cscroll .cost{flex:0 0 clamp(250px,27vw,300px);scroll-snap-align:start}
+.cscroll .note{padding:20px 0}
+@media(max-width:700px){.cscroll{gap:14px}.cscroll .cost{flex-basis:74%;padding:10px 10px 18px}.cscroll .cost h3{font-size:1.35rem}.cnav{display:none}}
+.gprev{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.gprev .tile{height:clamp(240px,26vw,340px);margin:0}
+@media(max-width:700px){.gprev{grid-template-columns:1fr 1fr;gap:12px}.gprev .tile{height:170px}.gprev .tile:first-child{grid-column:span 2;height:230px}}
+.gmore{display:flex;justify-content:center;margin-top:30px}
+.gall{position:fixed;inset:0;z-index:92;background:#3a0b18;overflow:auto;opacity:0;pointer-events:none;transition:opacity .3s;padding-bottom:48px}
+.gall.on{opacity:1;pointer-events:auto}
+.gtop{position:sticky;top:0;z-index:3;background:#3a0b18f2;backdrop-filter:blur(10px);padding:calc(14px + env(safe-area-inset-top)) 0 14px;border-bottom:1px solid #ffffff1f;margin-bottom:24px}
+.gtop .w{display:flex;justify-content:space-between;align-items:center;gap:16px}
+.gtop h2{margin:0;font-size:clamp(1.8rem,4vw,2.6rem)}.gtop .x{position:static}
+.gall .chips{margin-bottom:22px}
+#lb{z-index:96}
+.quotes .kick{margin-bottom:10px}
+.fbig .g{color:var(--gold2)}
+.links a{color:#f1dcd5}.links a:hover,.links a.on{color:var(--gold2)}
+@media(max-width:700px){
+ .chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:calc(-1*max(5vw,20px));padding-inline:max(5vw,20px)}
+ .chips::-webkit-scrollbar{display:none}.chip{flex:none}
+ .gall .mas{columns:2;column-gap:10px}
+ .gall .tile{height:auto!important;aspect-ratio:3/4;margin-bottom:10px;border-radius:16px}
+ .gall .tile:nth-child(3n+1){aspect-ratio:3/5}
+ .gall .tile .cap{font-size:1rem;padding:36px 12px 10px}
+}
+[hidden]{display:none!important}
 .fab{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom));z-index:60;width:58px;height:58px;border-radius:50%;background:var(--wa);display:grid;place-items:center;box-shadow:0 14px 30px -8px #1f9d55aa;transition:transform .25s}
 .fab:hover{transform:scale(1.07)}.fab svg{width:28px;height:28px;color:#fff}
 
@@ -366,9 +415,9 @@ footer{background:#2e0912}
 <nav id="nav"><div class="w">
  <a href="#home" class="logo" aria-label="RDA Dance Academy home"><svg><use href="#lotus"/></svg><b>RDA</b><span>Dance<br>Academy</span></a>
  <div class="links" id="links">
-  <a href="#home">Home</a><a href="#about">About Us</a><a href="#programs">Our Programs</a><a href="#instructors">Instructors</a><a href="#studio">Costume Studio</a><a href="#gallery">Gallery</a><a href="#contact">Contact Us</a>
+  <a href="#home">Home</a><a href="#programs">Our Programs</a><a href="#about">About Us</a><a href="#instructors">Instructors</a><a href="#studio">Costume Studio</a><a href="#gallery">Gallery</a><a href="#contact">Contact Us</a>
  </div>
- <a class="btn solid jn" href="#contact">Join Now</a>
+ <button class="btn trial ntrial" data-trial type="button"><span class="lg">Book a Free Trial</span><span class="sm">Free Trial</span></button>
  <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="links"><i></i><i></i><i></i></button>
 </div></nav>
 
@@ -379,100 +428,87 @@ footer{background:#2e0912}
  <div class="w">
  <div class="htop">
   <div>
-   <div class="kick"><svg><use href="#lotus"/></svg>Salmiya · Abbasiya · Kuwait</div>
-   <h1>RDA Dance <em>Academy</em></h1>
+   <div class="kick"><svg><use href="#lotus"/></svg><span data-t="hero.kicker" data-label="Hero – small line above title">Salmiya · Abbasiya · Kuwait</span></div>
+   <h1><span data-t="hero.title1" data-label="Hero – title line 1">RDA Dance</span> <em data-t="hero.title2" data-label="Hero – title line 2 (gold)">Academy</em></h1>
   </div>
   <div>
-   <p class="tag">Move with passion.<br>Dance with confidence.</p>
-   <p>From little dancers taking their first steps to adults discovering their rhythm, RDA brings together dance, fitness, creativity and learning under one roof.</p>
-   <div class="row"><a class="btn solid" href="#programs">Explore Our Programs <svg><use href="#iArrow"/></svg></a><a class="btn ghost" href="#contact">Join RDA Today</a></div>
+   <p class="tag" data-t="hero.tagline" data-label="Hero – tagline">Move with passion.
+Dance with confidence.</p>
+   <p data-t="hero.intro" data-label="Hero – intro paragraph">From little dancers taking their first steps to adults discovering their rhythm, RDA brings together dance, fitness, creativity and learning under one roof.</p>
+   <div class="row"><button class="btn trial" data-trial type="button">Book a Free Trial</button><a class="btn ghost" href="#programs">Explore Our Programs <svg><use href="#iArrow"/></svg></a></div>
   </div>
  </div>
 </div></header>
 
-
-
-
 <section id="programs"><div class="w">
- <div class="head rev"><div><div class="kick"><svg><use href="#lotus"/></svg>What We Offer</div><h2>Explore our <em>programs</em></h2></div><p class="lead">Different passions. One destination. Endless possibilities.</p></div>
+ <div class="head rev"><div><div class="kick"><svg><use href="#lotus"/></svg><span data-t="programs.kicker" data-label="Programs – small heading">What We Offer</span></div><h2><span data-t="programs.title1" data-label="Programs – title">Explore our</span> <em data-t="programs.title2" data-label="Programs – title (italic)">programs</em></h2></div><p class="lead" data-t="programs.intro" data-label="Programs – intro">Different passions. One destination. Endless possibilities.</p></div>
  <div class="plist" id="plist"></div>
 </div></section>
 
 <div class="ticker" aria-hidden="true"><div id="ticker"></div></div>
 
 <section id="about"><div class="w about">
- <div class="aframe rev"><div class="arch" id="aboutArch"></div><div class="seal"><div><b>6</b>programs,<br>one roof</div></div></div>
+ <div class="aframe rev"><div class="arch" id="aboutArch"></div><div class="seal"><div><b class="nprog">6</b>programs,<br>one roof</div></div></div>
  <div class="rev">
-  <div class="kick"><svg><use href="#lotus"/></svg>About RDA</div>
-  <h2>More than just a <em>dance academy</em></h2>
-  <p class="lead">RDA Dance Academy is a vibrant learning and creative space in Kuwait, bringing together dance, fitness, martial arts and educational activities. We believe every individual has a unique talent waiting to be discovered.</p>
-  <p class="lead" style="margin-top:14px">Our mission is to create an encouraging environment where students can learn, perform, grow and express themselves with confidence.</p>
+  <div class="kick"><svg><use href="#lotus"/></svg><span data-t="about.kicker" data-label="About – small heading">About RDA</span></div>
+  <h2><span data-t="about.title1" data-label="About – title">More than just a</span> <em data-t="about.title2" data-label="About – title (italic)">dance academy</em></h2>
+  <p class="lead" data-t="about.p1" data-label="About – paragraph 1">RDA Dance Academy is a vibrant learning and creative space in Kuwait, bringing together dance, fitness, martial arts and educational activities. We believe every individual has a unique talent waiting to be discovered.</p>
+  <p class="lead" style="margin-top:14px" data-t="about.p2" data-label="About – paragraph 2">Our mission is to create an encouraging environment where students can learn, perform, grow and express themselves with confidence.</p>
   <ul class="ticks" id="ticks"></ul>
-  <div class="facts"><div><b>2</b>Branches in Kuwait</div><div><b>6</b>Programs</div><div><b>All</b>Age groups welcome</div></div>
+  <div class="facts"><div><b data-t="about.fact1n" data-label="About – fact 1 number">2</b><span data-t="about.fact1" data-label="About – fact 1 text">Branches in Kuwait</span></div><div><b class="nprog">6</b>Programs</div><div><b data-t="about.fact3n" data-label="About – fact 3 number">All</b><span data-t="about.fact3" data-label="About – fact 3 text">Age groups welcome</span></div></div>
  </div>
 </div></section>
 
-
-
 <section class="band"><svg class="deco" aria-hidden="true"><use href="#lotus"/></svg><div class="w">
- <div class="head rev"><div><div class="kick"><svg><use href="#lotus"/></svg>Why RDA</div><h2>Why families <em>choose RDA</em></h2></div><p class="lead">One welcoming home for dance, fitness, martial arts, learning and performance.</p></div>
+ <div class="head rev"><div><div class="kick"><svg><use href="#lotus"/></svg><span data-t="why.kicker" data-label="Why RDA – small heading">Why RDA</span></div><h2><span data-t="why.title1" data-label="Why RDA – title">Why families</span> <em data-t="why.title2" data-label="Why RDA – title (italic)">choose RDA</em></h2></div><p class="lead" data-t="why.intro" data-label="Why RDA – intro">One welcoming home for dance, fitness, martial arts, learning and performance.</p></div>
  <div class="why" id="why"></div>
 </div></section>
 
 <section id="instructors"><div class="w">
- <div class="head rev"><div><div class="kick"><svg><use href="#lotus"/></svg>Our Team</div><h2>Meet our <em>instructors</em></h2></div><p class="lead">Passionate people. Inspiring teachers. Extraordinary talent.</p></div>
+ <div class="head rev"><div><div class="kick"><svg><use href="#lotus"/></svg><span data-t="team.kicker" data-label="Instructors – small heading">Our Team</span></div><h2><span data-t="team.title1" data-label="Instructors – title">Meet our</span> <em data-t="team.title2" data-label="Instructors – title (italic)">instructors</em></h2></div><p class="lead" data-t="team.intro" data-label="Instructors – intro">Passionate people. Inspiring teachers. Extraordinary talent.</p></div>
  <div class="team" id="team"></div>
- <p class="note">Instructor names, photos and bios are placeholders until supplied by RDA.</p>
 </div></section>
 
 <section class="studio" id="studio"><div class="w">
- <div class="head rev"><div><div class="kick"><svg><use href="#lotus"/></svg>Costume Boutique</div><h2>RDA <em>Costume Studio</em></h2></div><p class="lead">Every performance deserves the perfect look. Dance costumes, traditional outfits and accessories — available for rental.</p></div>
- <div class="chips" id="cchips" role="toolbar" aria-label="Filter costumes"></div>
- <div class="cgrid" id="cgrid"></div>
- <p class="note">Costume listings and photos are samples — replace with RDA’s real collection.</p>
- <div class="boutique"><p>Find the perfect outfit for your next performance.</p><a class="btn goldb" id="rentAll" target="_blank" rel="noopener"><svg><use href="#iWa"/></svg>Enquire About Costume Rentals</a></div>
+ <div class="head rev"><div><div class="kick"><svg><use href="#lotus"/></svg><span data-t="studio.kicker" data-label="Costume Studio – small heading">Costume Boutique</span></div><h2><span data-t="studio.title1" data-label="Costume Studio – title">RDA</span> <em data-t="studio.title2" data-label="Costume Studio – title (italic)">Costume Studio</em></h2></div><p class="lead" data-t="studio.intro" data-label="Costume Studio – intro">Every performance deserves the perfect look. Dance costumes, traditional outfits and accessories — available for rental.</p></div>
+ <div class="cbar"><div class="chips" id="cchips" role="toolbar" aria-label="Filter costumes"></div><div class="cnav"><button type="button" id="cprev" aria-label="Previous costumes"><svg style="transform:scaleX(-1)"><use href="#iArrow"/></svg></button><button type="button" id="cnext" aria-label="More costumes"><svg><use href="#iArrow"/></svg></button></div></div>
+ <div class="cscroll" id="cgrid" tabindex="0" aria-label="Costumes, scroll sideways"></div>
+ <div class="boutique"><p data-t="studio.cta" data-label="Costume Studio – banner text">Find the perfect outfit for your next performance.</p><a class="btn goldb" id="rentAll" target="_blank" rel="noopener"><svg><use href="#iWa"/></svg>Enquire About Costume Rentals</a></div>
 </div></section>
 
 <section id="gallery"><div class="w">
- <div class="head rev"><div><div class="kick"><svg><use href="#lotus"/></svg>Gallery</div><h2>Moments that <em>make us proud</em></h2></div><div class="chips" id="gchips" role="toolbar" aria-label="Filter gallery" style="justify-self:end;margin:0"></div></div>
- <div class="mas" id="ggrid"></div>
- <p class="note">Photos shown are free stock images (Pexels) until RDA’s own photos are added.</p>
+ <div class="head rev"><div><div class="kick"><svg><use href="#lotus"/></svg><span data-t="gallery.kicker" data-label="Gallery – small heading">Gallery</span></div><h2><span data-t="gallery.title1" data-label="Gallery – title">Moments that</span> <em data-t="gallery.title2" data-label="Gallery – title (italic)">make us proud</em></h2></div><p class="lead" data-t="gallery.intro" data-label="Gallery – intro">A glimpse of classes, rehearsals and performances at RDA.</p></div>
+ <div class="gprev" id="gprev"></div>
+ <div class="gmore"><button class="btn ghost" type="button" id="gopen">View more photos <svg><use href="#iArrow"/></svg></button></div>
 </div></section>
 
-<section style="padding-top:0"><div class="w">
- <div class="head rev"><div><div class="kick"><svg><use href="#lotus"/></svg>Achievements</div><h2>Celebrating <em>every achievement</em></h2></div><p class="lead">Competitions, awards, stage performances and milestones — showcased here as RDA students shine.</p></div>
- <div class="ach rev">
-  <div><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 6h20v12a10 10 0 0 1-20 0zM14 10H6c0 8 4 12 9 12M34 10h8c0 8-4 12-9 12M24 28v8M16 42h16l-2-6H18z"/></svg><h3>Awards &amp; Recognitions</h3><p>Competition results and honours earned by RDA students.</p></div>
-  <div><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h40v6c-6 0-6 6-10 6s-4-6-10-6-6 6-10 6-4-6-10-6zM8 20v20M40 20v20M4 40h40"/><circle cx="24" cy="30" r="4"/></svg><h3>Stage Performances</h3><p>Annual shows, cultural events and community stages.</p></div>
-  <div><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M24 4l6 13 14 2-10 10 2 14-12-7-12 7 2-14L4 19l14-2z"/></svg><h3>Student Milestones</h3><p>First performances, new belts, grades and personal bests.</p></div>
- </div>
+<section id="reviews" style="padding-top:0"><div class="w">
  <div class="quotes rev">
-  <svg aria-hidden="true"><use href="#lotus"/></svg>
+  <div class="kick" style="justify-content:center"><svg><use href="#lotus"/></svg><span data-t="reviews.kicker" data-label="Reviews – small heading">What our RDA family says</span></div>
   <div class="qtrack" id="qtrack"></div>
   <div class="dots" id="qdots" role="tablist" aria-label="Choose testimonial"></div>
-  <p class="note" style="margin-top:8px">Reviews are placeholders — replace with real feedback from RDA families.</p>
  </div>
 </div></section>
 
 <section class="cta">
  <svg class="ribbon" viewBox="0 0 1200 400" preserveAspectRatio="none" aria-hidden="true"><path d="M-20 320C200 200 300 60 500 120s200 220 400 160 200-200 320-180" stroke="#f0c46a" stroke-width="1.6"/></svg>
  <div class="w rev" style="position:relative;z-index:3">
-  <h2>Ready to begin your <em>RDA journey?</em></h2>
-  <p>Whether you want to dance, stay fit, learn new skills or explore our costume collection, there is something special waiting for you at RDA.</p>
-  <div class="row"><a class="btn goldb" href="#contact">Join Our Classes</a><a class="btn ghost" href="#contact">Contact Us</a></div>
+  <h2><span data-t="cta.title1" data-label="Join banner – title">Ready to begin your</span> <em data-t="cta.title2" data-label="Join banner – title (italic)">RDA journey?</em></h2>
+  <p data-t="cta.text" data-label="Join banner – text">Whether you want to dance, stay fit, learn new skills or explore our costume collection, there is something special waiting for you at RDA.</p>
+  <div class="row"><button class="btn trial" data-trial type="button">Book a Free Trial</button><a class="btn ghost" href="#contact">Contact Us</a></div>
  </div>
 </section>
 
 <section id="contact"><div class="w contact">
  <div class="rev">
-  <div class="kick"><svg><use href="#lotus"/></svg>Contact</div><h2>Let’s <em>connect</em></h2>
-  <p class="lead">Visit us, call, or message us on WhatsApp — we’ll help you find the right class.</p>
+  <div class="kick"><svg><use href="#lotus"/></svg><span data-t="contact.kicker" data-label="Contact – small heading">Contact</span></div><h2><span data-t="contact.title1" data-label="Contact – title">Let’s</span> <em data-t="contact.title2" data-label="Contact – title (italic)">connect</em></h2>
+  <p class="lead" data-t="contact.intro" data-label="Contact – intro">Visit us, call, or message us on WhatsApp — we’ll help you find the right class.</p>
   <div class="info">
-   <div class="it"><b>Location</b><span>Kuwait — Salmiya · Abbasiya</span></div>
-   <div class="it"><b>Call</b><div class="nums"><a href="tel:+96550664046">+965 5066 4046</a><a href="tel:+96590997081">+965 9099 7081</a></div></div>
-   <div class="it"><b>Follow</b><div class="socials"><a id="ig" target="_blank" rel="noopener" aria-label="Instagram"><svg><use href="#iIg"/></svg></a><a id="fb" target="_blank" rel="noopener" aria-label="Facebook"><svg><use href="#iFb"/></svg></a></div></div>
+   <div class="it"><b>Location</b><span data-t="contact.location" data-label="Contact – location">Kuwait — Salmiya · Abbasiya</span></div>
+   <div class="it"><b>Call</b><div class="nums"><a class="ph1"></a><a class="ph2"></a></div></div>
+   <div class="it" id="follow"><b>Follow</b><div class="socials"><a id="ig" target="_blank" rel="noopener" aria-label="Instagram"><svg><use href="#iIg"/></svg></a><a id="fb" target="_blank" rel="noopener" aria-label="Facebook"><svg><use href="#iFb"/></svg></a></div></div>
   </div>
-  <div class="row" style="margin-top:22px"><a class="btn wa" id="wa1" target="_blank" rel="noopener"><svg><use href="#iWa"/></svg>WhatsApp 5066 4046</a><a class="btn wa" id="wa2" target="_blank" rel="noopener"><svg><use href="#iWa"/></svg>WhatsApp 9099 7081</a></div>
+  <div class="row" style="margin-top:22px"><a class="btn wa" id="wa1" target="_blank" rel="noopener"></a><a class="btn wa" id="wa2" target="_blank" rel="noopener"></a></div>
   <div class="map" id="map"></div>
  </div>
  <form id="form" novalidate class="rev">
@@ -490,190 +526,449 @@ footer{background:#2e0912}
 </div></section>
 
 <footer><div class="w">
- <p class="fbig">Where passion <span>meets performance.</span></p>
+ <p class="fbig"><span data-t="footer.big1" data-label="Footer – big line">Where passion</span> <span class="g" data-t="footer.big2" data-label="Footer – big line (gold)">meets performance.</span></p>
  <div class="fg">
-  <div><a href="#home" class="logo"><svg><use href="#lotus"/></svg><b>RDA</b><span>Dance<br>Academy</span></a><p style="margin:18px 0 0;font-size:.92rem;max-width:280px">Dance, fitness, martial arts, tuition and costume rentals in Salmiya and Abbasiya, Kuwait.</p></div>
-  <div><h4>Quick Links</h4><a href="#about">About Us</a><a href="#programs">Programs</a><a href="#instructors">Instructors</a><a href="#studio">Costume Studio</a><a href="#gallery">Gallery</a><a href="#contact">Contact</a></div>
+  <div><a href="#home" class="logo"><svg><use href="#lotus"/></svg><b>RDA</b><span>Dance<br>Academy</span></a><p style="margin:18px 0 0;font-size:.92rem;max-width:280px" data-t="footer.about" data-label="Footer – short description">Dance, fitness, martial arts, tuition and costume rentals in Salmiya and Abbasiya, Kuwait.</p></div>
+  <div><h4>Quick Links</h4><a href="#programs">Programs</a><a href="#about">About Us</a><a href="#instructors">Instructors</a><a href="#studio">Costume Studio</a><a href="#gallery">Gallery</a><a href="#contact">Contact</a></div>
   <div><h4>Our Programs</h4><div id="fprog"></div></div>
-  <div><h4>Contact</h4><a>Kuwait — Salmiya &amp; Abbasiya</a><a href="tel:+96550664046">+965 5066 4046</a><a href="tel:+96590997081">+965 9099 7081</a></div>
+  <div><h4>Contact</h4><a data-t="contact.location2" data-label="Footer – location">Kuwait — Salmiya &amp; Abbasiya</a><a class="ph1"></a><a class="ph2"></a></div>
  </div>
- <div class="copy"><span>© 2026 RDA Dance Academy. All Rights Reserved.</span><span>Salmiya · Abbasiya · Kuwait</span></div>
+ <div class="copy"><span data-t="footer.copy" data-label="Footer – copyright">© 2026 RDA Dance Academy. All Rights Reserved.</span><span>Salmiya · Abbasiya · Kuwait</span></div>
 </div></footer>
 
 <a class="fab" id="fab" target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><svg><use href="#iWa"/></svg></a>
+
+<div class="gall" id="gall" role="dialog" aria-modal="true" aria-label="Photo gallery">
+ <div class="gtop"><div class="w"><h2>Gallery</h2><button class="x" id="gclose" aria-label="Close gallery">×</button></div></div>
+ <div class="w"><div class="chips" id="gchips" role="toolbar" aria-label="Filter gallery"></div><div class="mas" id="ggrid"></div></div>
+</div>
 <div class="ov" id="pm" role="dialog" aria-modal="true" aria-label="Program details"><div class="modal" id="pmBox"></div></div>
 <div class="ov" id="lb" role="dialog" aria-modal="true" aria-label="Photo viewer"><button class="x" aria-label="Close">×</button><div class="lbox" id="lbBox"></div></div>
 
+<script id="defaults" type="application/json">
+{
+ "settings": {
+  "whatsapp1": "96550664046",
+  "whatsapp2": "96590997081",
+  "phone1": "+965 5066 4046",
+  "phone2": "+965 9099 7081",
+  "instagram": "",
+  "facebook": "",
+  "mapEmbed": "",
+  "heroVideoDesktop": "https://videos.pexels.com/video-files/4459712/4459712-hd_1920_1080_24fps.mp4",
+  "heroPosterDesktop": "https://images.pexels.com/videos/4459712/pexels-photo-4459712.jpeg?auto=compress&w=1600",
+  "heroVideoMobile": "https://videos.pexels.com/video-files/35343981/14975250_1080_1920_25fps.mp4",
+  "heroPosterMobile": "https://images.pexels.com/videos/35343981/pexels-photo-35343981.jpeg?auto=compress&w=900",
+  "aboutImage": "https://images.pexels.com/photos/34717625/pexels-photo-34717625.jpeg?auto=compress&cs=tinysrgb&w=1000",
+  "ctaImage": "https://images.pexels.com/videos/8751973/pexels-photo-8751973.jpeg?auto=compress&w=1600",
+  "costumeCategories": "Bharatanatyam, Classical, Bollywood, Traditional, Accessories, Ornaments",
+  "galleryCategories": "Kids Dance, Bollywood, Zumba, Events, Performances"
+ },
+ "text": {},
+ "highlights": [
+  "Professional training",
+  "Experienced instructors",
+  "Friendly environment",
+  "Performance opportunities",
+  "All age groups",
+  "Confidence & discipline"
+ ],
+ "programs": [
+  {
+   "name": "Kids Bollywood Dance",
+   "tag": "Kids",
+   "icon": "iDance",
+   "img": "https://images.pexels.com/photos/8819342/pexels-photo-8819342.jpeg?auto=compress&cs=tinysrgb&w=900",
+   "desc": "Introduce your little stars to the exciting world of Bollywood dance. Our classes combine fun choreography, rhythm, coordination and confidence-building activities.",
+   "highlights": [
+    "Bollywood choreography",
+    "Rhythm and coordination",
+    "Stage performance opportunities",
+    "Confidence development"
+   ]
+  },
+  {
+   "name": "Hip-Hop Dance",
+   "tag": "Kids · Teens · Adults",
+   "icon": "iHip",
+   "img": "https://images.pexels.com/photos/8927329/pexels-photo-8927329.jpeg?auto=compress&cs=tinysrgb&w=900",
+   "desc": "Discover the power of movement through hip-hop. Learn exciting choreography, develop freestyle skills and express your personality through dance.",
+   "highlights": [
+    "Hip-hop fundamentals",
+    "Freestyle movement",
+    "Musicality",
+    "Performance skills"
+   ]
+  },
+  {
+   "name": "Zumba Fitness",
+   "tag": "Fitness",
+   "icon": "iZumba",
+   "img": "https://images.pexels.com/photos/8957662/pexels-photo-8957662.jpeg?auto=compress&cs=tinysrgb&w=900",
+   "desc": "Make fitness exciting with music, movement and energy. Our Zumba sessions combine dance-inspired workouts with an enjoyable group fitness experience.",
+   "highlights": [
+    "Full-body movement",
+    "Dance fitness routines",
+    "Group workout sessions",
+    "Fun and energetic environment"
+   ]
+  },
+  {
+   "name": "Karate Classes",
+   "tag": "Martial Arts",
+   "icon": "iKarate",
+   "img": "https://images.pexels.com/photos/7045594/pexels-photo-7045594.jpeg?auto=compress&cs=tinysrgb&w=900",
+   "desc": "Build strength, discipline, confidence and self-control through structured karate training.",
+   "highlights": [
+    "Basic martial arts techniques",
+    "Discipline and respect",
+    "Physical fitness",
+    "Confidence and coordination"
+   ]
+  },
+  {
+   "name": "All-Subject Tuition",
+   "tag": "Academics",
+   "icon": "iBook",
+   "img": "https://images.pexels.com/photos/5088179/pexels-photo-5088179.jpeg?auto=compress&cs=tinysrgb&w=900",
+   "desc": "Support academic growth with structured learning and guidance in an encouraging environment.",
+   "highlights": [
+    "Academic support",
+    "Subject-focused learning",
+    "Individual attention",
+    "Positive learning environment"
+   ]
+  },
+  {
+   "name": "RDA Costume Studio",
+   "tag": "Rentals",
+   "icon": "iDress",
+   "img": "https://images.pexels.com/photos/33638418/pexels-photo-33638418.jpeg?auto=compress&cs=tinysrgb&w=900",
+   "desc": "Discover the perfect outfit for every performance. Explore dance costumes, traditional outfits and accessories available for rental.",
+   "highlights": [],
+   "link": "#studio"
+  }
+ ],
+ "why": [
+  {
+   "icon": "teacher",
+   "title": "Experienced Instructors",
+   "desc": "Learn from passionate instructors who guide students with dedication."
+  },
+  {
+   "icon": "home",
+   "title": "Multiple Programs Under One Roof",
+   "desc": "Dance, fitness, karate, tuition and costume services."
+  },
+  {
+   "icon": "people",
+   "title": "Friendly Learning Environment",
+   "desc": "A welcoming space for children, teenagers and adults."
+  },
+  {
+   "icon": "stage",
+   "title": "Performance Opportunities",
+   "desc": "Give students opportunities to showcase their talent on stage."
+  },
+  {
+   "icon": "star",
+   "title": "Confidence & Personality",
+   "desc": "Encourage creativity, discipline, teamwork and self-expression."
+  },
+  {
+   "icon": "flame",
+   "title": "Passion-Driven Training",
+   "desc": "We focus on learning, improvement and enjoyment."
+  }
+ ],
+ "instructors": [
+  {
+   "name": "Instructor Name",
+   "specialty": "Kids Bollywood Dance",
+   "bio": "Short bio, experience and training background.",
+   "img": ""
+  },
+  {
+   "name": "Instructor Name",
+   "specialty": "Hip-Hop Dance",
+   "bio": "Short bio, experience and training background.",
+   "img": ""
+  },
+  {
+   "name": "Instructor Name",
+   "specialty": "Zumba Fitness",
+   "bio": "Short bio, certifications and fitness background.",
+   "img": ""
+  },
+  {
+   "name": "Instructor Name",
+   "specialty": "Karate",
+   "bio": "Short bio, belt rank and years of practice.",
+   "img": ""
+  },
+  {
+   "name": "Instructor Name",
+   "specialty": "Academic Tuition",
+   "bio": "Short bio, subjects taught and experience.",
+   "img": ""
+  }
+ ],
+ "costumes": [
+  {
+   "name": "Bharatanatyam Performance Costume",
+   "cat": "Bharatanatyam",
+   "sizes": "Kids & adults",
+   "rent": "On enquiry",
+   "img": "https://images.pexels.com/photos/34717650/pexels-photo-34717650.jpeg?auto=compress&cs=tinysrgb&w=800"
+  },
+  {
+   "name": "Classical Dance Costume Set",
+   "cat": "Classical",
+   "sizes": "Kids & adults",
+   "rent": "On enquiry",
+   "img": "https://images.pexels.com/photos/15030443/pexels-photo-15030443.jpeg?auto=compress&cs=tinysrgb&w=800"
+  },
+  {
+   "name": "Bollywood Lehenga Set",
+   "cat": "Bollywood",
+   "sizes": "Kids & adults",
+   "rent": "On enquiry",
+   "img": "https://images.pexels.com/photos/30365603/pexels-photo-30365603.jpeg?auto=compress&cs=tinysrgb&w=800"
+  },
+  {
+   "name": "Traditional Outfit",
+   "cat": "Traditional",
+   "sizes": "Kids & adults",
+   "rent": "On enquiry",
+   "img": "https://images.pexels.com/photos/30889688/pexels-photo-30889688.jpeg?auto=compress&cs=tinysrgb&w=800"
+  },
+  {
+   "name": "Ghungroo Ankle Bells",
+   "cat": "Accessories",
+   "sizes": "One size",
+   "rent": "On enquiry",
+   "img": "https://images.pexels.com/photos/30481585/pexels-photo-30481585.jpeg?auto=compress&cs=tinysrgb&w=800"
+  },
+  {
+   "name": "Temple Jewellery Set",
+   "cat": "Ornaments",
+   "sizes": "One size",
+   "rent": "On enquiry",
+   "img": "https://images.pexels.com/photos/33154729/pexels-photo-33154729.jpeg?auto=compress&cs=tinysrgb&w=800"
+  }
+ ],
+ "gallery": [
+  {
+   "cat": "Kids Dance",
+   "cap": "Energy in every class",
+   "img": "https://images.pexels.com/photos/7337604/pexels-photo-7337604.jpeg?auto=compress&cs=tinysrgb&w=900"
+  },
+  {
+   "cat": "Events",
+   "cap": "Celebration night",
+   "img": "https://images.pexels.com/photos/8819341/pexels-photo-8819341.jpeg?auto=compress&cs=tinysrgb&w=900"
+  },
+  {
+   "cat": "Performances",
+   "cap": "Classical on stage",
+   "img": "https://images.pexels.com/photos/34717652/pexels-photo-34717652.jpeg?auto=compress&cs=tinysrgb&w=900"
+  },
+  {
+   "cat": "Bollywood",
+   "cap": "Festive celebrations",
+   "img": "https://images.pexels.com/photos/40414008/pexels-photo-40414008.jpeg?auto=compress&cs=tinysrgb&w=900"
+  },
+  {
+   "cat": "Zumba",
+   "cap": "Zumba session",
+   "img": "https://images.pexels.com/photos/13409546/pexels-photo-13409546.jpeg?auto=compress&cs=tinysrgb&w=900"
+  },
+  {
+   "cat": "Kids Dance",
+   "cap": "Young performers",
+   "img": "https://images.pexels.com/photos/30481580/pexels-photo-30481580.jpeg?auto=compress&cs=tinysrgb&w=900"
+  },
+  {
+   "cat": "Performances",
+   "cap": "Hip-hop battle",
+   "img": "https://images.pexels.com/photos/15556644/pexels-photo-15556644.jpeg?auto=compress&cs=tinysrgb&w=900"
+  },
+  {
+   "cat": "Bollywood",
+   "cap": "Bollywood colours",
+   "img": "https://images.pexels.com/photos/30365643/pexels-photo-30365643.jpeg?auto=compress&cs=tinysrgb&w=900"
+  },
+  {
+   "cat": "Zumba",
+   "cap": "Dance fitness",
+   "img": "https://images.pexels.com/photos/39205165/pexels-photo-39205165.jpeg?auto=compress&cs=tinysrgb&w=900"
+  },
+  {
+   "cat": "Events",
+   "cap": "Cultural parade",
+   "img": "https://images.pexels.com/photos/18906834/pexels-photo-18906834.jpeg?auto=compress&cs=tinysrgb&w=900"
+  },
+  {
+   "cat": "Bollywood",
+   "cap": "Grace in motion",
+   "img": "https://images.pexels.com/photos/40212208/pexels-photo-40212208.jpeg?auto=compress&cs=tinysrgb&w=900"
+  },
+  {
+   "cat": "Performances",
+   "cap": "Temple dance",
+   "img": "https://images.pexels.com/photos/26856873/pexels-photo-26856873.jpeg?auto=compress&cs=tinysrgb&w=900"
+  }
+ ],
+ "testimonials": [
+  {
+   "quote": "Add a review from an RDA parent here.",
+   "name": "Parent name",
+   "role": "Parent"
+  },
+  {
+   "quote": "Add a review from an RDA student here.",
+   "name": "Student name",
+   "role": "Student"
+  },
+  {
+   "quote": "Add a review from an adult member here.",
+   "name": "Member name",
+   "role": "Zumba member"
+  }
+ ]
+}
+</script>
 <script>
 {
-// ================= EDITABLE CONTENT =================
-// Photos: any `img` field takes a path or URL (e.g. "img/zumba.jpg"). Current photos and videos are free-licence
-// stock from Pexels (pexels.com/license) — swap in RDA's own photos when available. P(id) builds a Pexels image URL.
-const P=(id,w=1200)=>`https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg?auto=compress&cs=tinysrgb&w=${w}`;
-const HERO_VIDEO={
- desktop:{mp4:"https://videos.pexels.com/video-files/4459712/4459712-hd_1920_1080_24fps.mp4",poster:"https://images.pexels.com/videos/4459712/pexels-photo-4459712.jpeg?auto=compress&w=1600"},
- mobile:{mp4:"https://videos.pexels.com/video-files/35343981/14975250_1080_1920_25fps.mp4",poster:"https://images.pexels.com/videos/35343981/pexels-photo-35343981.jpeg?auto=compress&w=900"}
-};
-const CTA_IMG="https://images.pexels.com/videos/8751973/pexels-photo-8751973.jpeg?auto=compress&w=1600";
-const WA1="96550664046", WA2="96590997081";
-const SOCIAL={instagram:"#", facebook:"#"};      // add real profile URLs
-const MAP_EMBED="";                              // paste a Google Maps embed src for a live map
-const HERO=[                                     // the four arches in the hero
- {cap:"Kids Bollywood",sub:"Little stars",img:P(30481580,800),ic:"iDance",f:0},
- {cap:"Hip-Hop",sub:"Kids · Teens · Adults",img:P(8973450,800),ic:"iHip",f:1},
- {cap:"Zumba Fitness",sub:"Dance fitness",img:P(4090009,800),ic:"iZumba",f:2},
- {cap:"Costume Studio",sub:"Rentals",img:P(34717650,800),ic:"iDress",f:3}
-];
-const ABOUT_IMG=P(34717625,1000);
-const HIGHLIGHTS=["Professional training","Experienced instructors","Friendly environment","Performance opportunities","All age groups","Confidence & discipline"];
-const PROGRAMS=[
- {n:"Kids Bollywood Dance",ic:"iDance",f:0,tag:"Kids",img:P(8819342,900),d:"Introduce your little stars to the exciting world of Bollywood dance. Our classes combine fun choreography, rhythm, coordination and confidence-building activities.",h:["Bollywood choreography","Rhythm and coordination","Stage performance opportunities","Confidence development"]},
- {n:"Hip-Hop Dance",ic:"iHip",f:3,tag:"Kids · Teens · Adults",img:P(8927329,900),d:"Discover the power of movement through hip-hop. Learn exciting choreography, develop freestyle skills and express your personality through dance.",h:["Hip-hop fundamentals","Freestyle movement","Musicality","Performance skills"]},
- {n:"Zumba Fitness",ic:"iZumba",f:2,tag:"Fitness",img:P(8957662,900),d:"Make fitness exciting with music, movement and energy. Our Zumba sessions combine dance-inspired workouts with an enjoyable group fitness experience.",h:["Full-body movement","Dance fitness routines","Group workout sessions","Fun and energetic environment"]},
- {n:"Karate Classes",ic:"iKarate",f:1,tag:"Martial Arts",img:P(7045594,900),d:"Build strength, discipline, confidence and self-control through structured karate training.",h:["Basic martial arts techniques","Discipline and respect","Physical fitness","Confidence and coordination"]},
- {n:"All-Subject Tuition",ic:"iBook",f:4,tag:"Academics",img:P(5088179,900),d:"Support academic growth with structured learning and guidance in an encouraging environment.",h:["Academic support","Subject-focused learning","Individual attention","Positive learning environment"]},
- {n:"RDA Costume Studio",ic:"iDress",f:0,tag:"Rentals",img:P(33638418,900),d:"Discover the perfect outfit for every performance. Explore dance costumes, traditional outfits and accessories available for rental.",h:[],href:"#studio"}
-];
-const WHY=[
- ["Experienced Instructors","Learn from passionate instructors who guide students with dedication.",'<circle cx="24" cy="14" r="7"/><path d="M10 42c0-8 6-14 14-14s14 6 14 14M30 30l4 4 7-8"/>'],
- ["Multiple Programs Under One Roof","Dance, fitness, karate, tuition and costume services.",'<path d="M6 22L24 8l18 14M10 19v23h28V19"/><path d="M20 42V30h8v12"/>'],
- ["Friendly Learning Environment","A welcoming space for children, teenagers and adults.",'<circle cx="16" cy="16" r="5"/><circle cx="32" cy="16" r="5"/><path d="M6 38c0-6 4-10 10-10s10 4 10 10M22 38c0-6 4-10 10-10s10 4 10 10"/>'],
- ["Performance Opportunities","Give students opportunities to showcase their talent on stage.",'<path d="M4 8h40v6c-6 0-6 6-10 6s-4-6-10-6-6 6-10 6-4-6-10-6zM8 20v20M40 20v20M4 40h40"/>'],
- ["Confidence & Personality","Encourage creativity, discipline, teamwork and self-expression.",'<path d="M24 4l5 11 12 1-9 8 3 12-11-6-11 6 3-12-9-8 12-1z"/>'],
- ["Passion-Driven Training","We focus on learning, improvement and enjoyment.",'<path d="M24 42c-9-4-14-11-14-18 0-6 4-10 7-13 0 5 3 7 5 7 0-6 3-11 8-14-1 6 8 10 8 20 0 8-5 14-14 18z"/>']
-];
-const INSTRUCTORS=[
- {name:"Instructor Name",sp:"Kids Bollywood Dance",bio:"Short bio, experience and training background.",img:"",f:0},
- {name:"Instructor Name",sp:"Hip-Hop Dance",bio:"Short bio, experience and training background.",img:"",f:1},
- {name:"Instructor Name",sp:"Zumba Fitness",bio:"Short bio, certifications and fitness background.",img:"",f:2},
- {name:"Instructor Name",sp:"Karate",bio:"Short bio, belt rank and years of practice.",img:"",f:3},
- {name:"Instructor Name",sp:"Academic Tuition",bio:"Short bio, subjects taught and experience.",img:"",f:4}
-];
-const COST_CATS=["All","Bharatanatyam","Classical","Bollywood","Traditional","Accessories","Ornaments"];
-const COSTUMES=[
- {name:"Bharatanatyam Performance Costume",cat:"Bharatanatyam",sizes:"Kids & adults",rent:"On enquiry",img:P(34717650,800),f:0},
- {name:"Classical Dance Costume Set",cat:"Classical",sizes:"Kids & adults",rent:"On enquiry",img:P(15030443,800),f:3},
- {name:"Bollywood Lehenga Set",cat:"Bollywood",sizes:"Kids & adults",rent:"On enquiry",img:P(30365603,800),f:1},
- {name:"Traditional Outfit",cat:"Traditional",sizes:"Kids & adults",rent:"On enquiry",img:P(30889688,800),f:2},
- {name:"Ghungroo Ankle Bells",cat:"Accessories",sizes:"One size",rent:"On enquiry",img:P(30481585,800),f:4},
- {name:"Temple Jewellery Set",cat:"Ornaments",sizes:"One size",rent:"On enquiry",img:P(33154729,800),f:2}
-];
-const GAL_CATS=["All","Kids Dance","Bollywood","Zumba","Events","Performances"];
-const GALLERY=[
- {cat:"Kids Dance",cap:"Energy in every class",h:300,img:P(7337604,900)},{cat:"Bollywood",cap:"Festive celebrations",h:400,img:P(40414008,900)},
- {cat:"Zumba",cap:"Zumba session",h:280,img:P(13409546,900)},{cat:"Performances",cap:"Classical on stage",h:430,img:P(34717652,900)},
- {cat:"Events",cap:"Celebration night",h:300,img:P(8819341,900)},{cat:"Kids Dance",cap:"Young performers",h:380,img:P(30481580,900)},
- {cat:"Performances",cap:"Hip-hop battle",h:300,img:P(15556644,900)},{cat:"Bollywood",cap:"Bollywood colours",h:360,img:P(30365643,900)},
- {cat:"Zumba",cap:"Dance fitness",h:300,img:P(39205165,900)},{cat:"Events",cap:"Cultural parade",h:340,img:P(18906834,900)},
- {cat:"Bollywood",cap:"Grace in motion",h:400,img:P(40212208,900)},{cat:"Performances",cap:"Temple dance",h:320,img:P(26856873,900)}
-];
-const TESTIMONIALS=[
- {q:"Add a review from an RDA parent here.",who:"Parent name",role:"Parent"},
- {q:"Add a review from an RDA student here.",who:"Student name",role:"Student"},
- {q:"Add a review from an adult member here.",who:"Member name",role:"Zumba member"}
-];
-// ================= CODE =================
+// Site content: defaults live in <script id="defaults">; anything saved from /admin is loaded from /api/content and overrides them.
+const DEF=JSON.parse(document.getElementById("defaults").textContent);
+let C=DEF;
+const merge=(d,s)=>{const o={...d};if(s&&typeof s==="object")for(const k of Object.keys(s)){if(s[k]==null)continue;o[k]=(k==="text"||k==="settings")?{...(d[k]||{}),...s[k]}:s[k]}return o};
+
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const wa=(t,n=WA1)=>`https://wa.me/${n}?text=${encodeURIComponent(t)}`;
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const digits=s=>String(s||"").replace(/\D/g,"");
+const wa=(t,n)=>`https://wa.me/${digits(n||C.settings.whatsapp1)}?text=${encodeURIComponent(t)}`;
+const cats=s=>String(s||"").split(",").map(x=>x.trim()).filter(Boolean);
 const vb=id=>id=="iDress"||id=="iJewel"?"0 0 48 64":"0 0 48 48";
-// placeholder artwork (or real photo when img is set)
-// placeholder art always sits underneath; a photo covers it, and removes itself if it fails to load
 const photo=(img,alt)=>img?`<img src="${esc(img)}" alt="${esc(alt)}" loading="lazy" decoding="async" onerror="this.remove()">`:"";
 const art=(img,alt,f,ic)=>`<div class="fill f${f%5}"><div class="motif"></div>${ic?`<svg viewBox="${vb(ic)}"><use href="#${ic}"/></svg>`:""}</div>${photo(img,alt)}`;
 const arrow=`<svg><use href="#iArrow"/></svg>`;
+const ICONS=["iDance","iHip","iZumba","iKarate","iBook","iDress"];
+const WHYI={teacher:'<circle cx="24" cy="14" r="7"/><path d="M10 42c0-8 6-14 14-14s14 6 14 14M30 30l4 4 7-8"/>',home:'<path d="M6 22L24 8l18 14M10 19v23h28V19"/><path d="M20 42V30h8v12"/>',people:'<circle cx="16" cy="16" r="5"/><circle cx="32" cy="16" r="5"/><path d="M6 38c0-6 4-10 10-10s10 4 10 10M22 38c0-6 4-10 10-10s10 4 10 10"/>',stage:'<path d="M4 8h40v6c-6 0-6 6-10 6s-4-6-10-6-6 6-10 6-4-6-10-6zM8 20v20M40 20v20M4 40h40"/>',star:'<path d="M24 4l5 11 12 1-9 8 3 12-11-6-11 6 3-12-9-8 12-1z"/>',flame:'<path d="M24 42c-9-4-14-11-14-18 0-6 4-10 7-13 0 5 3 7 5 7 0-6 3-11 8-14-1 6 8 10 8 20 0 8-5 14-14 18z"/>'};
+const WHYK=Object.keys(WHYI);
+const hello="Hello RDA Dance Academy, I would like to enquire about your programs.";
 
-// hero arches
-$("#aboutArch").innerHTML=art(ABOUT_IMG,"RDA students",1,"iDance");
-$("#ticks").innerHTML=HIGHLIGHTS.map(h=>`<li><svg><use href="#iCheck"/></svg>${esc(h)}</li>`).join("");
+// ---------- overlays ----------
+const pm=$("#pm"),lb=$("#lb"),gall=$("#gall");let lastFocus=null;
+const open=o=>{lastFocus=document.activeElement;o.classList.add("on");document.body.style.overflow="hidden";setTimeout(()=>o.querySelector(".x")?.focus(),60)};
+const close=o=>{o.classList.remove("on");if(![pm,lb,gall].some(x=>x.classList.contains("on")))document.body.style.overflow="";lastFocus?.focus()};
+pm.addEventListener("click",e=>{if(e.target===pm||e.target.closest(".x")||e.target.closest("[data-close]"))close(pm)});
+lb.addEventListener("click",e=>{if(e.target===lb||e.target.closest(".x"))close(lb)});
+$("#gclose").addEventListener("click",()=>close(gall));
+addEventListener("keydown",e=>{if(e.key!=="Escape")return;const o=[lb,pm,gall].find(x=>x.classList.contains("on"));if(o)close(o)});
 
-// hero video
-const hv=$("#hv"),vt=$("#vt"),still=matchMedia("(prefers-reduced-motion:reduce)").matches;
-const pickV=()=>matchMedia("(max-width:700px)").matches?HERO_VIDEO.mobile:HERO_VIDEO.desktop;
-const setV=()=>{const v=pickV();if(hv.dataset.src===v.mp4)return;hv.dataset.src=v.mp4;hv.poster=v.poster;hv.src=v.mp4;if(!still)hv.play().catch(()=>{})};
-setV();matchMedia("(max-width:700px)").addEventListener("change",setV);
-if(still){hv.removeAttribute("autoplay");hv.pause()}
+// ---------- chips ----------
+const chips=(el,list,fn)=>{el.innerHTML=list.map((c,i)=>`<button class="chip${i?"":" on"}" aria-pressed="${!i}">${esc(c)}</button>`).join("");
+ el.onclick=e=>{const b=e.target.closest(".chip");if(!b)return;el.querySelectorAll(".chip").forEach(x=>{x.classList.remove("on");x.setAttribute("aria-pressed","false")});b.classList.add("on");b.setAttribute("aria-pressed","true");fn(b.textContent)}};
+
+// ---------- hero video ----------
+const hv=$("#hv"),vt=$("#vt"),still=matchMedia("(prefers-reduced-motion:reduce)").matches,mob=matchMedia("(max-width:700px)");
+const setV=()=>{const s=C.settings,m=mob.matches;const src=(m&&s.heroVideoMobile)||s.heroVideoDesktop||"";const poster=(m&&s.heroPosterMobile)||s.heroPosterDesktop||"";
+ if(poster&&hv.poster!==poster)hv.poster=poster;if(hv.dataset.src===src)return;hv.dataset.src=src;if(src){hv.src=src;if(!still)hv.play().catch(()=>{})}else hv.removeAttribute("src")};
+mob.addEventListener("change",setV);
+if(still){hv.removeAttribute("autoplay")}
 const vLabel=()=>{const p=hv.paused;vt.textContent=p?"▶ Play":"❚❚ Pause";vt.setAttribute("aria-label",(p?"Play":"Pause")+" background video")};
 vt.addEventListener("click",()=>{hv.paused?hv.play().catch(()=>{}):hv.pause()});
 hv.addEventListener("play",vLabel);hv.addEventListener("pause",vLabel);vLabel();
-document.querySelector(".cta").style.setProperty("--ctaimg",`url("${CTA_IMG}")`);
 
-// links
-const hello="Hello RDA Dance Academy, I would like to enquire about your programs.";
-$("#wa1").href=wa(hello);$("#wa2").href=wa(hello,WA2);$("#fab").href=wa(hello);
-$("#rentAll").href=wa("Hello RDA Costume Studio, I would like to enquire about costume rentals.");
-$("#ig").href=SOCIAL.instagram;$("#fb").href=SOCIAL.facebook;
-const mq=q=>`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}`;
-$("#map").innerHTML=MAP_EMBED?`<iframe src="${esc(MAP_EMBED)}" loading="lazy" title="RDA on Google Maps"></iframe>`:
- `<div class="mapph"><div><b>Find your nearest branch</b><div class="row"><a class="btn ghost sm" target="_blank" rel="noopener" href="${mq("RDA Dance Academy Salmiya Kuwait")}">Salmiya ↗</a><a class="btn ghost sm" target="_blank" rel="noopener" href="${mq("RDA Dance Academy Abbasiya Kuwait")}">Abbasiya ↗</a></div></div></div>`;
+// ---------- render pieces ----------
+const progArt=(p,i)=>art(p.img,p.name,i,p.icon||ICONS[i%ICONS.length]);
+function drawCost(f){const g=$("#cgrid");g.innerHTML=(C.costumes||[]).filter(c=>f=="All"||c.cat==f).map((c,i)=>{const ic=/accessor|ornament|jewel/i.test(c.cat)?"iJewel":"iDress";
+ return `<article class="cost"><div class="arch">${art(c.img,c.name,i,ic)}</div><div class="tx"><em>${esc(c.cat)}</em><h3>${esc(c.name)}</h3><div class="meta"><span>Sizes <b>${esc(c.sizes)}</b></span><span>Rental <b>${esc(c.rent)}</b></span></div><a class="btn ghost sm" target="_blank" rel="noopener" href="${esc(wa(`Hello RDA Costume Studio, I am interested in renting: ${c.name} (${c.cat}).`))}"><svg><use href="#iWa"/></svg>Enquire</a></div></article>`}).join("")||`<p class="note">No costumes in this category yet.</p>`;g.scrollLeft=0}
+const gTile=(g,i,cls="")=>`<button class="tile${cls}" data-g="${i}" aria-label="Open ${esc(g.cap||"photo")}"><div class="fill f${i%5}"><div class="motif"></div></div>${photo(g.img,g.cap)}${g.cap||g.cat?`<span class="cap">${esc(g.cap)}<small>${esc(g.cat)}</small></span>`:""}</button>`;
+const HTS=[300,400,280,430,300,380,320,360];
+function drawGal(f){$("#ggrid").innerHTML=(C.gallery||[]).map((g,i)=>({...g,i})).filter(g=>f=="All"||g.cat==f).map(g=>gTile(g,g.i).replace('class="tile"',`class="tile" style="height:${HTS[g.i%HTS.length]}px"`)).join("")||`<p class="note">No photos in this category yet.</p>`}
+const openPhoto=i=>{const g=C.gallery[i];if(!g)return;$("#lbBox").innerHTML=`<div class="fill f${i%5}"><div class="motif"></div></div>${photo(g.img,g.cap)}${g.cap?`<div class="cap">${esc(g.cap)}</div>`:""}`;open(lb)};
+$("#gprev").addEventListener("click",e=>{const t=e.target.closest(".tile");if(t)openPhoto(+t.dataset.g)});
+$("#ggrid").addEventListener("click",e=>{const t=e.target.closest(".tile");if(t)openPhoto(+t.dataset.g)});
+$("#gopen").addEventListener("click",()=>{open(gall);gall.scrollTop=0});
 
-// ticker
-const tk=["Bollywood","Hip-Hop","Zumba","Karate","Tuition","Costume Studio","Stage Performances","All Ages"];
-$("#ticker").innerHTML=[...tk,...tk].map(t=>`<span>${t}<svg><use href="#lotus"/></svg></span>`).join("");
+// costume arrows
+const cg=$("#cgrid");const step=d=>cg.scrollBy({left:d*Math.max(260,cg.clientWidth*.8),behavior:"smooth"});
+$("#cprev").addEventListener("click",()=>step(-1));$("#cnext").addEventListener("click",()=>step(1));
+cg.addEventListener("keydown",e=>{if(e.key==="ArrowRight"){e.preventDefault();step(1)}if(e.key==="ArrowLeft"){e.preventDefault();step(-1)}});
 
-// programs
-$("#plist").innerHTML=PROGRAMS.map((p,i)=>`<button class="prog rev" data-i="${i}"><div class="th">${art(p.img,p.n,p.f,p.ic)}</div><div><h3>${p.n}</h3><span class="tg">${p.tag}</span></div><p>${p.d}</p><span class="go">${arrow}</span></button>`).join("");
-$("#fprog").innerHTML=PROGRAMS.map(p=>`<a href="${p.href||"#programs"}">${p.n}</a>`).join("");
-$("#fProg").innerHTML=`<option value="">Select a program</option>`+PROGRAMS.map(p=>`<option>${p.n}</option>`).join("");
-
-const pm=$("#pm"),lb=$("#lb");let lastFocus=null;
-const open=o=>{lastFocus=document.activeElement;o.classList.add("on");document.body.style.overflow="hidden";setTimeout(()=>o.querySelector(".x")?.focus(),60)};
-const close=o=>{o.classList.remove("on");document.body.style.overflow="";lastFocus?.focus()};
-$("#plist").addEventListener("click",e=>{const b=e.target.closest("[data-i]");if(!b)return;const p=PROGRAMS[+b.dataset.i];
- if(p.href){document.querySelector(p.href).scrollIntoView({behavior:"smooth"});return}
- $("#pmBox").innerHTML=`<button class="x" aria-label="Close">×</button><div class="arch">${art(p.img,p.n,p.f,p.ic)}</div><div class="mb"><span class="tg" style="color:var(--gold);font-weight:700;font-size:.8rem">${p.tag}</span><h3>${p.n}</h3><p>${p.d}</p><ul>${p.h.map(x=>`<li><svg><use href="#iCheck"/></svg>${x}</li>`).join("")}</ul><div class="row" style="margin-top:0"><a class="btn wa" target="_blank" rel="noopener" href="${wa("Hello RDA, I would like to know more about "+p.n+".")}"><svg><use href="#iWa"/></svg>Enquire on WhatsApp</a><a class="btn ghost" href="#contact" data-close>Use the form</a></div></div>`;
+// programs modal
+$("#plist").addEventListener("click",e=>{const b=e.target.closest("[data-i]");if(!b)return;const i=+b.dataset.i,p=C.programs[i];if(!p)return;
+ if(p.link){document.querySelector(p.link)?.scrollIntoView({behavior:"smooth"});return}
+ $("#pmBox").innerHTML=`<button class="x" aria-label="Close">×</button><div class="arch">${progArt(p,i)}</div><div class="mb"><span style="color:var(--gold);font-weight:700;font-size:.8rem">${esc(p.tag)}</span><h3>${esc(p.name)}</h3><p>${esc(p.desc)}</p>${(p.highlights||[]).length?`<ul>${p.highlights.map(x=>`<li><svg><use href="#iCheck"/></svg>${esc(x)}</li>`).join("")}</ul>`:""}<div class="row" style="margin-top:0"><a class="btn wa" target="_blank" rel="noopener" href="${esc(wa("Hello RDA, I would like to know more about "+p.name+"."))}"><svg><use href="#iWa"/></svg>Enquire on WhatsApp</a><button class="btn ghost" type="button" data-close data-trial>Book a Free Trial</button></div></div>`;
  open(pm)});
-pm.addEventListener("click",e=>{if(e.target===pm||e.target.closest(".x")||e.target.closest("[data-close]"))close(pm)});
-lb.addEventListener("click",e=>{if(e.target===lb||e.target.closest(".x"))close(lb)});
-addEventListener("keydown",e=>{if(e.key==="Escape")[pm,lb].forEach(o=>o.classList.contains("on")&&close(o))});
-
-// why
-$("#why").innerHTML=WHY.map(w=>`<div class="rev"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${w[2]}</svg><h3>${w[0]}</h3><p>${w[1]}</p></div>`).join("");
-
-// team
-$("#team").innerHTML=INSTRUCTORS.map(t=>`<div class="tm rev"><div class="arch">${t.img?`<img src="${esc(t.img)}" alt="${esc(t.name)}" loading="lazy">`:`<div class="fill f${t.f}"><div class="motif"></div></div><div class="ini">${esc(t.sp[0])}</div>`}</div><h3>${esc(t.name)}</h3><span class="sp">${esc(t.sp)}</span><p>${esc(t.bio)}</p></div>`).join("");
-
-// chips
-const chips=(el,list,fn)=>{el.innerHTML=list.map((c,i)=>`<button class="chip${i?"":" on"}" aria-pressed="${!i}">${c}</button>`).join("");
- el.addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;el.querySelectorAll(".chip").forEach(x=>{x.classList.remove("on");x.setAttribute("aria-pressed","false")});b.classList.add("on");b.setAttribute("aria-pressed","true");fn(b.textContent)})};
-
-// costumes
-const drawCost=f=>{$("#cgrid").innerHTML=COSTUMES.filter(c=>f=="All"||c.cat==f).map(c=>{const ic=c.cat=="Accessories"||c.cat=="Ornaments"?"iJewel":"iDress";
- return `<article class="cost"><div class="arch">${art(c.img,c.name,c.f,ic)}</div><div class="tx"><em>${esc(c.cat)}</em><h3>${esc(c.name)}</h3><div class="meta"><span>Sizes <b>${esc(c.sizes)}</b></span><span>Rental <b>${esc(c.rent)}</b></span></div><a class="btn ghost sm" target="_blank" rel="noopener" href="${wa(`Hello RDA Costume Studio, I am interested in renting: ${c.name} (${c.cat}).`)}"><svg><use href="#iWa"/></svg>Enquire</a></div></article>`}).join("")};
-chips($("#cchips"),COST_CATS,drawCost);drawCost("All");
-
-// gallery
-const gIcons={"Kids Dance":"iDance","Bollywood":"iDance","Zumba":"iZumba","Events":"lotus","Performances":"iDance"};
-const gFill=(g,i)=>`<div class="fill f${i%5}"><div class="motif"></div><svg viewBox="${gIcons[g.cat]=="lotus"?"0 0 100 60":"0 0 48 48"}"><use href="#${gIcons[g.cat]}"/></svg></div>${photo(g.img,g.cap)}`;
-const drawGal=f=>{$("#ggrid").innerHTML=GALLERY.map((g,i)=>({...g,i})).filter(g=>f=="All"||g.cat==f).map(g=>`<button class="tile" data-g="${g.i}" style="height:${g.h}px" aria-label="Open ${esc(g.cap)}">${gFill(g,g.i)}<span class="cap">${esc(g.cap)}<small>${esc(g.cat)}</small></span></button>`).join("")};
-chips($("#gchips"),GAL_CATS,drawGal);drawGal("All");
-$("#ggrid").addEventListener("click",e=>{const t=e.target.closest(".tile");if(!t)return;const i=+t.dataset.g,g=GALLERY[i];
- $("#lbBox").innerHTML=gFill(g,i)+`<div class="cap">${esc(g.cap)}</div>`;open(lb)});
 
 // testimonials
 const qt=$("#qtrack"),qd=$("#qdots");let qi=0,qTimer;
-qt.innerHTML=TESTIMONIALS.map(t=>`<div class="q"><blockquote>“${esc(t.q)}”</blockquote><cite>${esc(t.who)}<small>${esc(t.role)}</small></cite></div>`).join("");
-qd.innerHTML=TESTIMONIALS.map((_,i)=>`<button role="tab" aria-label="Testimonial ${i+1}"></button>`).join("");
-const goQ=i=>{qi=(i+TESTIMONIALS.length)%TESTIMONIALS.length;qt.scrollTo({left:qt.clientWidth*qi,behavior:"smooth"})};
+const goQ=i=>{const n=(C.testimonials||[]).length;if(!n)return;qi=(i+n)%n;qt.scrollTo({left:qt.clientWidth*qi,behavior:"smooth"})};
 const markQ=()=>{qi=Math.round(qt.scrollLeft/(qt.clientWidth||1));[...qd.children].forEach((b,j)=>{b.classList.toggle("on",j==qi);b.setAttribute("aria-selected",j==qi)})};
-qt.addEventListener("scroll",()=>requestAnimationFrame(markQ),{passive:true});markQ();
-const restart=()=>{clearInterval(qTimer);if(!matchMedia("(prefers-reduced-motion:reduce)").matches)qTimer=setInterval(()=>goQ(qi+1),6500)};restart();
+qt.addEventListener("scroll",()=>requestAnimationFrame(markQ),{passive:true});
+const restart=()=>{clearInterval(qTimer);if(!still)qTimer=setInterval(()=>goQ(qi+1),6500)};
 qd.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;goQ([...qd.children].indexOf(b));restart()});
 qt.addEventListener("pointerdown",()=>clearInterval(qTimer));
 
-// nav
+// ---------- render everything from C ----------
+function render(){
+ const S=C.settings||{},T=C.text||{};
+ $$("[data-t]").forEach(el=>{if(!("d" in el.dataset))el.dataset.d=el.textContent;const v=T[el.dataset.t];el.textContent=(typeof v==="string"&&v.trim())?v:el.dataset.d});
+ // contact + links
+ $$(".ph1").forEach(a=>{a.textContent=S.phone1||"";a.href="tel:"+digits(S.phone1).replace(/^/,"+");a.hidden=!S.phone1});
+ $$(".ph2").forEach(a=>{a.textContent=S.phone2||"";a.href="tel:"+digits(S.phone2).replace(/^/,"+");a.hidden=!S.phone2});
+ const w1=$("#wa1"),w2=$("#wa2");
+ w1.href=wa(hello,S.whatsapp1);w1.innerHTML=`<svg><use href="#iWa"/></svg>WhatsApp ${esc(S.phone1||S.whatsapp1)}`;w1.hidden=!S.whatsapp1;
+ w2.href=wa(hello,S.whatsapp2);w2.innerHTML=`<svg><use href="#iWa"/></svg>WhatsApp ${esc(S.phone2||S.whatsapp2)}`;w2.hidden=!S.whatsapp2;
+ $("#fab").href=wa(hello);$("#rentAll").href=wa("Hello RDA Costume Studio, I would like to enquire about costume rentals.");
+ $("#ig").href=S.instagram||"#";$("#ig").hidden=!S.instagram;$("#fb").href=S.facebook||"#";$("#fb").hidden=!S.facebook;$("#follow").hidden=!S.instagram&&!S.facebook;
+ const mq=q=>`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}`;
+ $("#map").innerHTML=S.mapEmbed?`<iframe src="${esc(S.mapEmbed)}" loading="lazy" title="RDA on Google Maps"></iframe>`:`<div class="mapph"><div><b>Find your nearest branch</b><div class="row"><a class="btn ghost sm" target="_blank" rel="noopener" href="${mq("RDA Dance Academy Salmiya Kuwait")}">Salmiya ↗</a><a class="btn ghost sm" target="_blank" rel="noopener" href="${mq("RDA Dance Academy Abbasiya Kuwait")}">Abbasiya ↗</a></div></div></div>`;
+ setV();
+ document.querySelector(".cta").style.setProperty("--ctaimg",S.ctaImage?`url("${String(S.ctaImage).replace(/"/g,"%22")}")`:"none");
+ $("#aboutArch").innerHTML=art(S.aboutImage,"RDA students",1,"iDance");
+ $("#ticks").innerHTML=(C.highlights||[]).map(h=>`<li><svg><use href="#iCheck"/></svg>${esc(h)}</li>`).join("");
+ const P=C.programs||[];$$(".nprog").forEach(b=>b.textContent=P.length);
+ const tk=P.map(p=>p.name.replace(/ (Dance|Classes|Fitness)$/,""));
+ $("#ticker").innerHTML=[...tk,...tk,...tk].map(t=>`<span>${esc(t)}<svg><use href="#lotus"/></svg></span>`).join("");
+ $("#plist").innerHTML=P.map((p,i)=>`<button class="prog rev" data-i="${i}"><div class="th">${progArt(p,i)}</div><div><h3>${esc(p.name)}</h3><span class="tg">${esc(p.tag)}</span></div><p>${esc(p.desc)}</p><span class="go">${arrow}</span></button>`).join("");
+ $("#fprog").innerHTML=P.map(p=>`<a href="${esc(p.link||"#programs")}">${esc(p.name)}</a>`).join("");
+ $("#fProg").innerHTML=`<option value="">Select a program</option><option>Free Trial Class</option>`+P.map(p=>`<option>${esc(p.name)}</option>`).join("");
+ $("#why").innerHTML=(C.why||[]).map((w,i)=>`<div class="rev"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${WHYI[w.icon]||WHYI[WHYK[i%WHYK.length]]}</svg><h3>${esc(w.title)}</h3><p>${esc(w.desc)}</p></div>`).join("");
+ $("#team").innerHTML=(C.instructors||[]).map((t,i)=>`<div class="tm rev"><div class="arch"><div class="fill f${i%5}"><div class="motif"></div></div><div class="ini">${esc((t.specialty||t.name||"R")[0])}</div>${photo(t.img,t.name)}</div><h3>${esc(t.name)}</h3><span class="sp">${esc(t.specialty)}</span><p>${esc(t.bio)}</p></div>`).join("");
+ chips($("#cchips"),["All",...cats(S.costumeCategories)],drawCost);drawCost("All");
+ const G=C.gallery||[];
+ $("#gprev").innerHTML=G.slice(0,3).map((g,i)=>gTile(g,i)).join("");
+ $("#gopen").hidden=G.length<=3;$("#gopen").firstChild.textContent=`View more photos (${G.length}) `;
+ chips($("#gchips"),["All",...cats(S.galleryCategories)],drawGal);drawGal("All");
+ const Q=C.testimonials||[];$("#reviews").hidden=!Q.length;
+ qt.innerHTML=Q.map(t=>`<div class="q"><blockquote>“${esc(t.quote)}”</blockquote><cite>${esc(t.name)}<small>${esc(t.role)}</small></cite></div>`).join("");
+ qd.innerHTML=Q.length>1?Q.map((_,i)=>`<button role="tab" aria-label="Testimonial ${i+1}"></button>`).join(""):"";
+ qt.scrollLeft=0;markQ();restart();
+ watch();
+}
+
+// ---------- nav, reveal ----------
 const nav=$("#nav"),burger=$("#burger"),links=$("#links");
 const onScroll=()=>nav.classList.toggle("s",scrollY>30);addEventListener("scroll",onScroll,{passive:true});onScroll();
 burger.addEventListener("click",()=>{const o=links.classList.toggle("open");burger.setAttribute("aria-expanded",o)});
 links.addEventListener("click",()=>{links.classList.remove("open");burger.setAttribute("aria-expanded","false")});
 const secIO=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting)$$(".links a").forEach(a=>a.classList.toggle("on",a.getAttribute("href")=="#"+x.target.id))}),{rootMargin:"-45% 0px -50% 0px"});
-["home","about","programs","instructors","studio","gallery","contact"].forEach(id=>secIO.observe(document.getElementById(id)));
+["home","about","programs","instructors","studio","gallery","contact"].forEach(id=>{const el=document.getElementById(id);if(el)secIO.observe(el)});
+const revIO=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add("in");revIO.unobserve(x.target)}}),{threshold:.08});
+function watch(){$$(".rev:not(.in)").forEach(r=>revIO.observe(r))}
 
-// reveal
-const revIO=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add("in");revIO.unobserve(x.target)}}),{threshold:.1});
-$$(".rev").forEach(r=>revIO.observe(r));
+// ---------- free trial ----------
+document.addEventListener("click",e=>{const b=e.target.closest("[data-trial]");if(!b)return;e.preventDefault();
+ if(pm.classList.contains("on"))close(pm);
+ $("#fProg").value="Free Trial Class";const m=$("#fMsg");if(!m.value.trim())m.value="I would like to book a free trial class.";
+ $("#contact").scrollIntoView({behavior:"smooth"});setTimeout(()=>$("#fName").focus({preventScroll:true}),700)});
 
-// form
+// ---------- form ----------
 const form=$("#form"),ok=$("#ok");
 const setErr=(el,msg)=>{const l=el.closest("label");l.classList.toggle("bad",!!msg);l.querySelector(".err").textContent=msg;return !msg};
 const rules={"#fName":v=>v.trim().length<2?"Please enter your full name.":"","#fPhone":v=>/^\+?[\d\s-]{7,16}$/.test(v.trim())?"":"Enter a valid phone number.","#fEmail":v=>/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v.trim())?"":"Enter a valid email address.","#fProg":v=>v?"":"Please choose a program."};
@@ -682,9 +977,13 @@ form.addEventListener("submit",e=>{e.preventDefault();let first=null;
  Object.entries(rules).forEach(([s,fn])=>{const el=$(s);if(!setErr(el,fn(el.value))&&!first)first=el});
  if(first){ok.classList.remove("on");first.focus();return}
  const url=wa(`Hello RDA Dance Academy!\n\nName: ${$("#fName").value.trim()}\nPhone: ${$("#fPhone").value.trim()}\nEmail: ${$("#fEmail").value.trim()}\nProgram: ${$("#fProg").value}\n\n${$("#fMsg").value.trim()}`);
- ok.innerHTML=`<span>Thank you! Your enquiry is ready — tap below to send it to RDA on WhatsApp.</span><a class="btn wa" target="_blank" rel="noopener" href="${url}"><svg><use href="#iWa"/></svg>Open WhatsApp</a>`;
+ ok.innerHTML=`<span>Thank you! Your enquiry is ready — tap below to send it to RDA on WhatsApp.</span><a class="btn wa" target="_blank" rel="noopener" href="${esc(url)}"><svg><use href="#iWa"/></svg>Open WhatsApp</a>`;
  ok.classList.add("on");try{window.open(url,"_blank","noopener")}catch(_){}
 });
+
+// ---------- go ----------
+render();
+fetch("/api/content",{cache:"no-store"}).then(r=>r.ok?r.json():null).then(j=>{if(j&&typeof j==="object"&&Object.keys(j).length){C=merge(DEF,j);render()}}).catch(()=>{});
 }
 </script>
 </body>
