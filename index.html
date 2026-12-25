@@ -387,6 +387,10 @@ nav .ntrial .sm{display:none}
  .gall .tile .cap{font-size:1rem;padding:36px 12px 10px}
 }
 .copy .adm{display:inline-flex;align-items:center;margin-left:14px;padding:3px 12px;border:1px solid #ffffff33;border-radius:99px;font-size:.72rem;color:#b9958e}.copy .adm:hover{color:var(--gold2);border-color:var(--gold2)}
+.fabs{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom));z-index:60;display:flex;flex-direction:column;gap:12px}
+.fabs .fab{position:static}
+.fab.fig{background:radial-gradient(circle at 30% 107%,#fdf497 0%,#fd5949 45%,#d6249f 60%,#285aeb 90%);box-shadow:0 14px 30px -8px #d6249f99}
+.fab.fig svg{color:#fff}
 [hidden]{display:none!important}
 .fab{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom));z-index:60;width:58px;height:58px;border-radius:50%;background:var(--wa);display:grid;place-items:center;box-shadow:0 14px 30px -8px #1f9d55aa;transition:transform .25s}
 .fab:hover{transform:scale(1.07)}.fab svg{width:28px;height:28px;color:#fff}
@@ -537,7 +541,7 @@ Dance with confidence.</p>
  <div class="copy"><span data-t="footer.copy" data-label="Footer – copyright">© 2026 RDA Dance Academy. All Rights Reserved.</span><span>Salmiya · Abbasiya · Kuwait <a class="adm" href="/admin/" rel="nofollow">Admin</a></span></div>
 </div></footer>
 
-<a class="fab" id="fab" target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><svg><use href="#iWa"/></svg></a>
+<div class="fabs"><a class="fab fig" id="fabig" target="_blank" rel="noopener" aria-label="RDA on Instagram"><svg><use href="#iIg"/></svg></a><a class="fab" id="fab" target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><svg><use href="#iWa"/></svg></a></div>
 
 <div class="gall" id="gall" role="dialog" aria-modal="true" aria-label="Photo gallery">
  <div class="gtop"><div class="w"><h2>Gallery</h2><button class="x" id="gclose" aria-label="Close gallery">×</button></div></div>
@@ -553,7 +557,7 @@ Dance with confidence.</p>
   "whatsapp2": "96590997081",
   "phone1": "+965 5066 4046",
   "phone2": "+965 9099 7081",
-  "instagram": "",
+  "instagram": "https://www.instagram.com/rda_dance.academy/",
   "facebook": "",
   "mapEmbed": "",
   "heroVideoDesktop": "https://videos.pexels.com/video-files/4459712/4459712-hd_1920_1080_24fps.mp4",
@@ -926,7 +930,7 @@ function render(){
  w1.href=wa(hello,S.whatsapp1);w1.innerHTML=`<svg><use href="#iWa"/></svg>WhatsApp ${esc(S.phone1||S.whatsapp1)}`;w1.hidden=!S.whatsapp1;
  w2.href=wa(hello,S.whatsapp2);w2.innerHTML=`<svg><use href="#iWa"/></svg>WhatsApp ${esc(S.phone2||S.whatsapp2)}`;w2.hidden=!S.whatsapp2;
  $("#fab").href=wa(hello);$("#rentAll").href=wa("Hello RDA Costume Studio, I would like to enquire about costume rentals.");
- $("#ig").href=S.instagram||"#";$("#ig").hidden=!S.instagram;$("#fb").href=S.facebook||"#";$("#fb").hidden=!S.facebook;$("#follow").hidden=!S.instagram&&!S.facebook;
+ const igU=S.instagram||DEF.settings.instagram;$("#ig").href=igU||"#";$("#ig").hidden=!igU;$("#fabig").href=igU||"#";$("#fabig").hidden=!igU;$("#fb").href=S.facebook||"#";$("#fb").hidden=!S.facebook;$("#follow").hidden=!igU&&!S.facebook;
  const mq=q=>`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}`;
  $("#map").innerHTML=S.mapEmbed?`<iframe src="${esc(S.mapEmbed)}" loading="lazy" title="RDA on Google Maps"></iframe>`:`<div class="mapph"><div><b>Find your nearest branch</b><div class="row"><a class="btn ghost sm" target="_blank" rel="noopener" href="${mq("RDA Dance Academy Salmiya Kuwait")}">Salmiya ↗</a><a class="btn ghost sm" target="_blank" rel="noopener" href="${mq("RDA Dance Academy Abbasiya Kuwait")}">Abbasiya ↗</a></div></div></div>`;
  setV();
